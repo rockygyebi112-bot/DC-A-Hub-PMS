@@ -19,19 +19,21 @@ const pairedBars = String.raw`function pairedBars(before={},after={}){
  return legend+'<div class="bars labeled-bars paired-bars">'+bands.map(b=>labeledBarRow(b,[
   {status:'Before DARE',color:0,count:before[b]||0,total:beforeTotal},
   {status:'At interview',color:1,count:after[b]||0,total:afterTotal},
- ])).join('')+'</div>'
+ ],true)).join('')+'</div>'
 }
 
-function labeledBarRow(label,items){
+function labeledBarRow(label,items,paired=false){
  const values=items.map(({status,color,count,total})=>({
   status,color,count,value:pct(count,total),width:total?100*count/total:0,
  }));
  const summary=values.map(({status,count,value})=>status+': '+value+' ('+fmt(count)+')').join(' · ');
  const segments=values.map(({status,color,value,width})=>
-  '<i class="fill" title="'+esc(status+': '+value)+'" style="width:'+width+'%;background:'+palette[color%palette.length]+'"><span class="segment-value n" hidden>'+value+'</span></i>'
+  '<i class="fill" title="'+esc(status+': '+value)+'" style="width:'+width+'%;background:'+palette[color%palette.length]+';--inside-ink:'+([1,5].includes(color%palette.length)?'#fff':'#142133')+'"><span class="segment-value n" hidden>'+value+'</span></i>'
  ).join('');
- const labels=values.map(({status,color,value})=>'<span>'+key(status,color)+' <strong class="n">'+value+'</strong></span>').join('');
- return '<div class="barrow"><span class="cat">'+esc(label)+'</span><span class="track" role="img" aria-label="'+esc(label+' · '+summary)+'">'+segments+'</span><div class="segment-key" aria-hidden="true">'+labels+'</div></div>'
+ const labels=paired?'':'<div class="segment-key" aria-hidden="true">'+values.map(({status,color,value})=>
+  '<strong class="n" title="'+esc(status)+'" style="--series-color:'+palette[color%palette.length]+'">'+value+'</strong>'
+ ).join('')+'</div>';
+ return '<div class="barrow"><span class="cat">'+esc(label)+'</span><span class="track" role="img" aria-label="'+esc(label+' · '+summary)+'">'+segments+'</span>'+labels+'</div>'
 }
 
 let barLabelObserver;
@@ -49,11 +51,13 @@ function fitBarLabels(){
    labels.forEach((label,i)=>{
     label.hidden=false;
     const fits=label.parentElement.getBoundingClientRect().width>=label.getBoundingClientRect().width+4;
-    label.hidden=!fits;
-    key.children[i].hidden=fits;
-    if(!fits)outside++;
+    if(key){
+     label.hidden=!fits;
+     key.children[i].hidden=fits;
+     if(!fits)outside++;
+    }else label.classList.toggle('outside',!fits);
    });
-   key.hidden=outside===0;
+   if(key)key.hidden=outside===0;
   }
  }
  fit();
@@ -68,11 +72,12 @@ const labelStyles = String.raw`
 .labeled-bars .barrow{grid-template-columns:minmax(76px,32%) minmax(0,1fr);row-gap:3px}
 .labeled-bars .track{height:24px}
 .labeled-bars .fill{position:relative;height:100%}
-.labeled-bars .segment-value{position:absolute;inset-inline-start:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-size:.75rem;line-height:1.25;color:white;background:#0009;border-radius:3px;padding:1px 3px}
+.labeled-bars .segment-value{position:absolute;inset-inline-start:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-size:.75rem;line-height:1.25;color:var(--inside-ink);font-style:normal;font-weight:700}
 .labeled-bars .segment-key{grid-column:2;display:flex;flex-wrap:wrap;gap:.25rem .75rem;font-size:.75rem}
-.labeled-bars .segment-key span{white-space:normal}
+.labeled-bars .segment-key strong{color:var(--series-color);color:color-mix(in srgb,var(--series-color) 65%,#142133);font-style:normal}
 .labeled-bars [hidden]{display:none}
-.paired-bars .track{display:grid;grid-template-rows:repeat(2,20px);gap:3px;height:auto}
+.paired-bars .track{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,20px);gap:3px;height:auto;margin-inline-end:2.75rem}
+.paired-bars .segment-value.outside{inset-inline-start:calc(100% + 4px);transform:translateY(-50%);color:#394653}
 `;
 
 const trainingBars = String.raw` const stacked=mods.length?'<div class="legend">'+statuses.map((s,i)=>'<span>'+key(s,i)+'</span>').join('')+'</div><div class="bars labeled-bars">'+mods.map(([label,counts,total])=>{

@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { presentUnescoDashboard } from "@/lib/unesco-dashboards/presentation";
 import { getGuestDashboardProject } from "@/lib/unesco-dashboards/guest-links";
 import { getUnescoDashboardAccess } from "@/lib/unesco-dashboards/access";
 import { isUnescoDashboardSlug, unescoDashboards } from "@/lib/unesco-dashboards/routes";
@@ -33,7 +34,7 @@ export async function GET(
     join(process.cwd(), "private", "unesco-dashboards", unescoDashboards[slug].filename),
     "utf8",
   );
-  const report = html
+  const report = presentUnescoDashboard(html)
     .replace("total:'Outcome interviews'", "total:'Participant'")
     .replace("chart('How participants linked their work to DARE'", "chart('Youth in Work Category'");
   return new Response(report, {

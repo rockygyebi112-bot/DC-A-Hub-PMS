@@ -15,23 +15,71 @@ const bars = String.raw`function bars(counts,{order,percent=false}={}){
 const pairedBars = String.raw`function pairedBars(before={},after={}){
  const bands=data.bands.filter(b=>before[b]||after[b]);if(!bands.length)return empty('No interviews reported an earnings band for both periods.');
  const beforeTotal=bands.reduce((sum,b)=>sum+(before[b]||0),0),afterTotal=bands.reduce((sum,b)=>sum+(after[b]||0),0);
- return '<div class="legend"><span>'+key('Before DARE',0)+'</span><span>'+key('At interview',1)+'</span></div><div class="bars multi">'+bands.map(b=>{
-  const a=before[b]||0,c=after[b]||0,ap=pct(a,beforeTotal),cp=pct(c,afterTotal);
-  const title=b+' · Before DARE: '+ap+' ('+fmt(a)+') · At interview: '+cp+' ('+fmt(c)+')';
-  return '<div class="barrow" title="'+esc(title)+'"><span class="cat">'+esc(b)+'</span><span class="track"><i class="fill" style="width:'+(beforeTotal?100*a/beforeTotal:0)+'%"></i><i class="fill" style="background:'+palette[1]+';width:'+(afterTotal?100*c/afterTotal:0)+'%"></i></span><span class="val">'+ap+'<br>'+cp+'</span></div>'
- }).join('')+'</div>'
+ const legend='<div class="legend"><span>'+key('Before DARE',0)+'</span><span>'+key('At interview',1)+'</span></div>';
+ return legend+'<div class="bars labeled-bars paired-bars">'+bands.map(b=>labeledBarRow(b,[
+  {status:'Before DARE',color:0,count:before[b]||0,total:beforeTotal},
+  {status:'At interview',color:1,count:after[b]||0,total:afterTotal},
+ ])).join('')+'</div>'
+}
+
+function labeledBarRow(label,items){
+ const values=items.map(({status,color,count,total})=>({
+  status,color,count,value:pct(count,total),width:total?100*count/total:0,
+ }));
+ const summary=values.map(({status,count,value})=>status+': '+value+' ('+fmt(count)+')').join(' · ');
+ const segments=values.map(({status,color,value,width})=>
+  '<i class="fill" title="'+esc(status+': '+value)+'" style="width:'+width+'%;background:'+palette[color%palette.length]+'"><span class="segment-value n" hidden>'+value+'</span></i>'
+ ).join('');
+ const labels=values.map(({status,color,value})=>'<span>'+key(status,color)+' <strong class="n">'+value+'</strong></span>').join('');
+ return '<div class="barrow"><span class="cat">'+esc(label)+'</span><span class="track" role="img" aria-label="'+esc(label+' · '+summary)+'">'+segments+'</span><div class="segment-key" aria-hidden="true">'+labels+'</div></div>'
+}
+
+let barLabelObserver;
+function fitBarLabels(){
+ barLabelObserver?.disconnect();
+ const rows=[...$('content').querySelectorAll('.labeled-bars .barrow')].map(row=>({
+  track:row.querySelector('.track'),
+  labels:[...row.querySelectorAll('.segment-value')],
+  key:row.querySelector('.segment-key'),
+ }));
+ if(!rows.length)return;
+ function fit(){
+  for(const {labels,key} of rows){
+   let outside=0;
+   labels.forEach((label,i)=>{
+    label.hidden=false;
+    const fits=label.parentElement.getBoundingClientRect().width>=label.getBoundingClientRect().width+4;
+    label.hidden=!fits;
+    key.children[i].hidden=fits;
+    if(!fits)outside++;
+   });
+   key.hidden=outside===0;
+  }
+ }
+ fit();
+ if(typeof ResizeObserver!=='undefined'){
+  barLabelObserver=new ResizeObserver(fit);
+  rows.forEach(({track})=>barLabelObserver.observe(track));
+ }
 }
 `;
 
-const trainingBars = String.raw` const stacked=mods.length?'<div class="legend">'+statuses.map((s,i)=>'<span>'+key(s,i)+'</span>').join('')+'</div><div class="bars">'+mods.map(([label,counts,total])=>{
-  const summary=statuses.filter(s=>counts[s]).map(s=>s+': '+pct(counts[s],total)+' ('+fmt(counts[s])+')').join(' · ');
-  const segments=statuses.map((s,i)=>{
-   const count=counts[s]||0;if(!count)return '';
-   const value=pct(count,total);
-   return '<i class="fill" title="'+esc(label+' · '+s+': '+value+' ('+fmt(count)+')')+'" style="width:'+100*count/total+'%;background:'+palette[i]+'"></i>'
-  }).join('');
-  return '<div class="barrow" title="'+esc(label+' · '+summary)+'"><span class="cat">'+esc(label)+'</span><span class="track">'+segments+'</span><span class="val">'+statuses.filter(s=>counts[s]).map(s=>'<span title="'+esc(s)+'">'+pct(counts[s],total)+'</span>').join('<br>')+'</span></div>'
+const labelStyles = String.raw`
+.labeled-bars .barrow{grid-template-columns:minmax(76px,32%) minmax(0,1fr);row-gap:3px}
+.labeled-bars .track{height:24px}
+.labeled-bars .fill{position:relative;height:100%}
+.labeled-bars .segment-value{position:absolute;inset-inline-start:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-size:.75rem;line-height:1.25;color:white;background:#0009;border-radius:3px;padding:1px 3px}
+.labeled-bars .segment-key{grid-column:2;display:flex;flex-wrap:wrap;gap:.25rem .75rem;font-size:.75rem}
+.labeled-bars .segment-key span{white-space:normal}
+.labeled-bars [hidden]{display:none}
+.paired-bars .track{display:grid;grid-template-rows:repeat(2,20px);gap:3px;height:auto}
+`;
+
+const trainingBars = String.raw` const stacked=mods.length?'<div class="legend">'+statuses.map((s,i)=>'<span>'+key(s,i)+'</span>').join('')+'</div><div class="bars labeled-bars">'+mods.map(([label,counts,total])=>{
+  const items=statuses.map((status,color)=>({status,color,count:counts[status]||0,total})).filter(item=>item.count);
+  return labeledBarRow(label,items)
  }).join('')+'</div>':empty();
+ $('content').innerHTML=group(chart('Training status by module',stacked),chart('Enrollments by district',bars(byD)))+chart('Caregiver training, certification and placement',table(['Training status','Certification status','Placement status','Caregiver trainees'],[...byC].map(([k,v])=>[...JSON.parse(k),v])),true);
 `;
 
 const participantOptions = String.raw` const input=$('person'),box=$('results'),searchBox=input.parentElement;input.value=st.query;
@@ -60,14 +108,18 @@ const searchIndex = String.raw`const searchIndex=[...people].sort((a,b)=>String(
 
 export function presentUnescoDashboard(html: string) {
   // Limit substitutions to the executable script following the embedded dataset.
-  return html.replace(/(<\/script>\s*<script>\s*'use strict';\s*const data=JSON\.parse\(document\.getElementById\('dataset'\)\.textContent\);)([\s\S]*?)(<\/script>)/,
+  const presented = html.replace(/(<\/script>\s*<script>\s*'use strict';\s*const data=JSON\.parse\(document\.getElementById\('dataset'\)\.textContent\);)([\s\S]*?)(<\/script>)/,
     (_script, opening: string, renderer: string, closing: string) => opening + renderer
       .replace(/function bars\([\s\S]*?(?=function key\()/, () => bars)
       .replace(/function pairedBars\([\s\S]*?(?=function donut\()/, () => pairedBars)
-      .replace(/ const stacked=mods\.length\?[\s\S]*?(?= \$\('content'\)\.innerHTML=group\(chart\('Training status by module')/, () => trainingBars)
+      .replace(/ const stacked=mods\.length\?[\s\S]*?(?=}\r?\nfunction profile\()/, () => trainingBars)
+      .replace(/function update\(\)\{[^\r\n]*\}/,
+        "function update(){if(trajectory&&page===2)training();else if(trajectory&&page===3)profile();else if(trajectory&&page===4)details();else analysis();fitBarLabels()}")
       .replace(/ const input=\$\('person'\),box=\$\('results'\);[\s\S]*?(?=}\r?\nfunction filters\()/, () => participantOptions)
       .replace(/^const searchIndex=people\.map\([^\r\n]+/m, () => searchIndex)
       .replace("pct(v,n)+' ('+fmt(v)+')</span>", "pct(v,n)+'</span>")
       .replace("chart('How participants linked their main work to DARE'", "chart('Youth in Work Category'")
       + closing);
+  if (presented === html || presented.includes("/* UNESCO chart labels */")) return presented;
+  return presented.replace("</style>", () => "/* UNESCO chart labels */" + labelStyles + "</style>");
 }

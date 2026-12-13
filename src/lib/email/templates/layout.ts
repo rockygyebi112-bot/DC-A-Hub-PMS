@@ -48,7 +48,7 @@ export function renderEmailLayout({
         <td align="center">
           <table role="presentation" width="560" cellspacing="0" cellpadding="0" border="0" style="background:#ffffff;border-radius:12px;border:1px solid #e5e7eb;overflow:hidden;">
             <tr>
-              <td style="height:4px;background:linear-gradient(90deg,#111827,#374151);"></td>
+              <td style="height:4px;background:#031B4E;"></td>
             </tr>
             <tr>
               <td style="padding:28px 32px 8px 32px;">

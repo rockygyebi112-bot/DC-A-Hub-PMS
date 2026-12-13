@@ -13,7 +13,7 @@ export default function Loading() {
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Main: description */}
         <div className="space-y-6 lg:col-span-2">
-          <div className="overflow-hidden rounded-2xl border bg-card">
+          <div className="overflow-hidden rounded-xl border bg-card">
             <div className="border-b px-4 py-3">
               <Skeleton className="h-4 w-28" />
             </div>
@@ -28,7 +28,7 @@ export default function Loading() {
 
         {/* Sidebar: details + assignees */}
         <div className="space-y-6">
-          <div className="overflow-hidden rounded-2xl border bg-card">
+          <div className="overflow-hidden rounded-xl border bg-card">
             <div className="border-b px-4 py-3">
               <Skeleton className="h-4 w-16" />
             </div>
@@ -42,7 +42,7 @@ export default function Loading() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border bg-card">
+          <div className="overflow-hidden rounded-xl border bg-card">
             <div className="border-b px-4 py-3">
               <Skeleton className="h-4 w-20" />
             </div>

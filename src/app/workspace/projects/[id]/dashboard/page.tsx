@@ -50,7 +50,7 @@ export default async function StaffDashboardPage({
             <span>{project.name}</span>
           </span>
         }
-        subtitle={`Data Collection · ${project.client?.name ?? 'Client'}`}
+        subtitle={`Data collection for ${project.client?.name ?? 'the client'}`}
         backFallbackHref={`/workspace/projects/${projectId}`}
       />
       <div className="mb-6">

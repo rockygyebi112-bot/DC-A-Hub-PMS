@@ -84,7 +84,7 @@ function StatPill({
       disabled={count === 0}
       aria-pressed={active}
       className={cn(
-        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium transition-colors disabled:opacity-40 disabled:hover:bg-transparent disabled:cursor-not-allowed",
+        "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium transition-colors disabled:opacity-40 disabled:hover:bg-transparent disabled:cursor-not-allowed",
         toneClass,
       )}
     >
@@ -162,7 +162,7 @@ export function PortalWorkplanPhases({
           <details
             key={phase.id}
             open
-            className="group rounded-[14px] border bg-card shadow-card transition-smooth"
+            className="group rounded-xl border bg-card shadow-card transition-smooth"
           >
             <summary className="flex cursor-pointer list-none items-start gap-3 px-5 py-4 [&::-webkit-details-marker]:hidden">
               <ChevronDown className="mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-0 -rotate-90" />
@@ -178,7 +178,7 @@ export function PortalWorkplanPhases({
                     {phase.start_date || phase.end_date
                       ? `${formatDate(phase.start_date) ?? "TBD"} – ${formatDate(phase.end_date) ?? "TBD"}`
                       : ""}
-                    {phase.description ? ` · ${phase.description}` : ""}
+                    {phase.description ? <span className="block">{phase.description}</span> : null}
                   </p>
                 )}
 
@@ -186,7 +186,7 @@ export function PortalWorkplanPhases({
                 <div className="mt-2 flex flex-wrap items-center gap-1.5">
                   <StatPill
                     active={activeFilter === "done"}
-                    label={`done · ${done}/${total}`}
+                    label={`of ${total} done`}
                     count={done}
                     tone="done"
                     onClick={() => setPhaseFilter(phase.id, "done")}
@@ -210,7 +210,7 @@ export function PortalWorkplanPhases({
                 <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted">
                   <div
                     className={cn(
-                      "h-full rounded-full transition-all",
+                      "h-full rounded-full transition-[width]",
                       phaseStatus === "done"
                         ? "bg-emerald-500"
                         : phaseStatus === "in_progress"
@@ -225,7 +225,7 @@ export function PortalWorkplanPhases({
                 <div className="font-heading text-2xl font-bold leading-none tracking-tight">
                   {pct}%
                 </div>
-                <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   complete
                 </p>
               </div>

@@ -75,7 +75,7 @@ export function MobileNav({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Backdrop
           className={cn(
-            "fixed inset-0 z-50 bg-black/40 backdrop-blur-sm",
+            "fixed inset-0 z-50 bg-black/40",
             "data-open:animate-in data-open:fade-in-0",
             "data-closed:animate-out data-closed:fade-out-0",
           )}
@@ -101,7 +101,7 @@ export function MobileNav({
                 {displayBrand}
               </DialogPrimitive.Title>
               {subtitle && (
-                <p className="mt-0.5 truncate text-[10px] font-medium tracking-wide text-white/60">
+                <p className="mt-0.5 truncate text-xs font-medium tracking-wide text-white/60">
                   {subtitle}
                 </p>
               )}
@@ -133,7 +133,7 @@ export function MobileNav({
               <p className="font-heading truncate text-xs font-semibold text-white">
                 {brand}
               </p>
-              <p className="text-[10px] text-white/50">Powered by DC&A Hub</p>
+              <p className="text-xs text-white/50">Powered by DC&A Hub</p>
             </div>
           </div>
         </DialogPrimitive.Popup>

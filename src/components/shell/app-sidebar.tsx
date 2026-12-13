@@ -89,7 +89,7 @@ export function AppSidebar({
                 {displayBrand}
               </p>
               {subtitle && (
-                <p className="mt-0.5 truncate text-[10px] font-medium tracking-wide text-white/60">
+                <p className="mt-0.5 truncate text-xs font-medium tracking-wide text-white/60">
                   {subtitle}
                 </p>
               )}
@@ -136,7 +136,7 @@ export function AppSidebar({
               <p className="font-heading truncate text-sm font-semibold text-white">
                 {brand}
               </p>
-              <p className="text-[10px] text-white/50">Powered by DC&A Hub</p>
+              <p className="text-xs text-white/50">Powered by DC&A Hub</p>
             </div>
           )}
         </div>

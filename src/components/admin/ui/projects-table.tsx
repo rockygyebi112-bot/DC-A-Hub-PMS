@@ -137,7 +137,7 @@ export function ProjectsTable({ rows }: { rows: ProjectsTableRow[] }) {
             </div>
           </div>
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px]">
+            <code className="rounded bg-muted px-1.5 py-0.5 font-mono text-xs">
               {p.code}
             </code>
             <span className="truncate">{scheduleText(p, "–")}</span>

@@ -56,7 +56,7 @@ export function ProjectList({
                   <p className="text-xs text-muted-foreground">
                     {phase.activities.length} activities
                     {phase.start_date || phase.end_date
-                      ? ` · ${phase.start_date ?? "TBD"} – ${phase.end_date ?? "TBD"}`
+                      ? `, ${phase.start_date ?? "TBD"} to ${phase.end_date ?? "TBD"}`
                       : ""}
                   </p>
                 </div>

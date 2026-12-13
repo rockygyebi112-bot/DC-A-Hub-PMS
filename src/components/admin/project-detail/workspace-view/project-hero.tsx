@@ -15,28 +15,20 @@ export function ProjectHero(props: WorkspaceViewProps) {
             {props.projectName}
           </h1>
           {props.status === "active" && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
               <span className="size-1.5 rounded-full bg-emerald-500" />
               Active
             </span>
           )}
           {props.status !== "active" && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted px-2.5 py-1 text-[11px] font-semibold capitalize text-muted-foreground">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted px-2.5 py-1 text-xs font-semibold capitalize text-muted-foreground">
               {props.status}
             </span>
           )}
         </div>
         <p className="text-sm text-muted-foreground">
-          <span className="font-medium text-foreground/70">
-            {props.projectCode}
-          </span>
-          {props.clientName && (
-            <>
-              {" "}
-              <span className="text-muted-foreground/60">•</span>{" "}
-              <span>{props.clientName}</span>
-            </>
-          )}
+          {props.clientName && <span>{props.clientName} </span>}
+          <span className="font-mono">{props.projectCode}</span>
         </p>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-1 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1.5">

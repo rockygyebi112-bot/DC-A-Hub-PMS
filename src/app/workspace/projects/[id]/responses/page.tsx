@@ -102,7 +102,7 @@ export default async function QcTablePage({
       ) : (
         <div className="overflow-hidden rounded-lg border border-border bg-card">
           <table className="w-full text-sm">
-            <thead className="border-b border-border text-left text-xs uppercase text-muted-foreground">
+            <thead className="border-b border-border text-left text-xs text-muted-foreground">
               <tr>
                 <th className="px-4 py-2">Submitted</th>
                 <th className="px-4 py-2">Region / District / Community</th>

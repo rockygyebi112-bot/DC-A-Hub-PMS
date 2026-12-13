@@ -12,12 +12,12 @@ export function UpcomingDeadlinesCard({
   viewAllHref: string;
 }) {
   return (
-    <section className="rounded-[16px] border border-border bg-card shadow-card">
+    <section className="rounded-xl border border-border bg-card shadow-card">
       <header className="flex items-center justify-between border-b border-border px-5 py-3.5">
         <h3 className="text-sm font-semibold">Upcoming deadlines</h3>
         <Link
           href={viewAllHref}
-          className="text-[11.5px] font-medium text-[var(--color-dca-blue-600)] hover:underline"
+          className="text-xs font-medium text-[var(--color-dca-blue-600)] hover:underline"
         >
           View all
         </Link>
@@ -40,7 +40,7 @@ export function UpcomingDeadlinesCard({
                 <p className="line-clamp-1 text-xs font-semibold">
                   {m.title}
                 </p>
-                <p className="mt-0.5 text-[11px] text-muted-foreground">
+                <p className="mt-0.5 text-xs text-muted-foreground">
                   {formatDate(m.date)}
                 </p>
               </div>

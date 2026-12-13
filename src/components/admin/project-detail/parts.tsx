@@ -142,7 +142,7 @@ export function NextMilestonesCard({
     <section className="rounded-xl border bg-card shadow-card">
       <header className="flex items-center justify-between border-b px-5 py-3.5">
         <h2 className="font-heading text-sm font-semibold tracking-tight">Next milestones</h2>
-        <Link href={viewAllHref} className="text-xs font-medium text-primary hover:underline">
+        <Link href={viewAllHref} className="text-xs font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">
           View all
         </Link>
       </header>
@@ -171,10 +171,10 @@ export function NextMilestonesCard({
             return (
               <div
                 key={m.id}
-                className="flex gap-3 rounded-[12px] border bg-background/50 p-3"
+                className="flex gap-3 rounded-lg border bg-background/50 p-3"
               >
                 <div className="flex flex-col items-center justify-center rounded-md bg-muted/60 px-2.5 py-2">
-                  <span className="text-[10px] font-semibold tracking-wide text-muted-foreground">
+                  <span className="text-xs font-semibold tracking-wide text-muted-foreground">
                     {MONTHS[m.date.getMonth()]}
                   </span>
                   <span className="font-heading text-lg font-bold leading-none tracking-tight">
@@ -183,15 +183,15 @@ export function NextMilestonesCard({
                 </div>
                 <div className="min-w-0 flex-1 space-y-1">
                   <p className="line-clamp-1 text-sm font-semibold">{m.title}</p>
-                  <p className="line-clamp-1 text-[11px] text-muted-foreground">{m.phase}</p>
+                  <p className="line-clamp-1 text-xs text-muted-foreground">{m.phase}</p>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-0.5">
-                    <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+                    <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
                       <Clock className="size-3" />
                       {dueLabel}
                     </span>
                     <span
                       className={cn(
-                        "inline-flex items-center gap-1 text-[11px] font-semibold",
+                        "inline-flex items-center gap-1 text-xs font-semibold",
                         m.health === "on-track" && "text-emerald-700",
                         m.health === "at-risk" && "text-amber-700",
                         m.health === "delayed" && "text-red-700",

@@ -30,12 +30,12 @@ function FileRow({ proof }: { proof: WorkspaceProof }) {
             <span className="block truncate text-sm font-medium text-foreground">
               {proof.file_name}
             </span>
-            <span className="block truncate text-[11px] text-muted-foreground">
+            <span className="block truncate text-xs text-muted-foreground">
               Uploaded {formatShortDate(proof.created_at)}
-              {proof.caption ? ` · ${proof.caption}` : ""}
+              {proof.caption ? `. ${proof.caption}` : ""}
             </span>
           </span>
-          <span className="ml-2 flex shrink-0 items-center gap-2 text-[11px] text-muted-foreground">
+          <span className="ml-2 flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
             {proof.size_bytes ? formatBytes(proof.size_bytes) : null}
           </span>
         </button>
@@ -46,10 +46,10 @@ function FileRow({ proof }: { proof: WorkspaceProof }) {
 
 export function UploadsCard({ proofs }: { proofs: WorkspaceProof[] }) {
   return (
-    <section className="rounded-2xl border bg-card shadow-sm">
+    <section className="rounded-xl border bg-card shadow-sm">
       <header className="flex items-center justify-between border-b border-border/60 px-5 py-3">
         <h2 className="font-heading text-sm font-semibold tracking-tight">Uploads</h2>
-        <span className="text-[11px] text-muted-foreground">
+        <span className="text-xs text-muted-foreground">
           {proofs.length} {proofs.length === 1 ? "item" : "items"}
         </span>
       </header>

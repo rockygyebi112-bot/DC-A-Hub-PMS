@@ -129,7 +129,7 @@ export function AddTeamMemberForm({
         parts.push(`${skipped} already on the team`);
       }
       if (promotedManager) parts.push("promoted to project manager");
-      toast.success(parts.join(" · ") || "Team updated");
+      toast.success(parts.join(", ") || "Team updated");
       setOpen(false);
       reset();
       router.refresh();
@@ -212,7 +212,7 @@ export function AddTeamMemberForm({
                         </p>
                       </div>
                       {c.role && (
-                        <span className="shrink-0 rounded-full border bg-muted/40 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+                        <span className="shrink-0 rounded-full border bg-muted/40 px-2 py-0.5 text-xs font-medium text-muted-foreground capitalize">
                           {c.role}
                         </span>
                       )}
@@ -225,7 +225,7 @@ export function AddTeamMemberForm({
         </div>
 
         <div className="space-y-3 rounded-md border bg-muted/30 p-3">
-          <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <p className="text-xs font-semibold text-muted-foreground">
             {inviteSectionTitle}
           </p>
           <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -243,7 +243,7 @@ export function AddTeamMemberForm({
               autoComplete="name"
             />
           </div>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             We&apos;ll email an invite link. They&apos;ll join with the{" "}
             <strong>{kind === "staff" ? "staff" : "client"}</strong> role and be
             added to this project.

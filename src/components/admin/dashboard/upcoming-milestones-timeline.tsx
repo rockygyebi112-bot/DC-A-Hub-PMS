@@ -53,7 +53,7 @@ export function UpcomingMilestonesTimeline({
         {viewAllHref && (
           <Link
             href={viewAllHref}
-            className="text-xs font-medium text-primary hover:underline"
+            className="text-xs font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
           >
             View all
           </Link>
@@ -77,7 +77,7 @@ export function UpcomingMilestonesTimeline({
               return (
                 <li key={m.id} className="relative flex items-start gap-3 py-3 sm:gap-4">
                   <div className="flex w-[44px] shrink-0 flex-col items-start text-left sm:w-[52px]">
-                    <span className="text-[10px] font-bold tracking-wider text-muted-foreground">
+                    <span className="text-xs font-bold tracking-wider text-muted-foreground">
                       {month}
                     </span>
                     <span className="font-heading text-xl font-bold leading-none">

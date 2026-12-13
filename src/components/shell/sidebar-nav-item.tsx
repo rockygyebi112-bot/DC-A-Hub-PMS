@@ -81,7 +81,7 @@ export function SidebarNavItem({
       {item.badge != null && (
         <span
           className={cn(
-            "rounded-full px-2 py-0.5 font-mono text-[10px] tabular-nums",
+            "rounded-full px-2 py-0.5 font-mono text-xs tabular-nums",
             active ? "bg-white/20 text-white" : "bg-white/10 text-white/70",
           )}
         >

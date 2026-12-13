@@ -99,10 +99,10 @@ export function TaskCard({
       </h3>
 
       <div className="mt-2.5 flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-1.5 text-[11px] text-muted-foreground">
+        <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
           <span
             className={cn(
-              "inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium",
+              "inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium",
               statusPill(status),
             )}
           >
@@ -122,14 +122,14 @@ export function TaskCard({
           )}
           {project && (
             <span className="min-w-0 truncate">
-              {project.client?.name ? `${project.name} · ${project.client.name}` : project.name}
+              {project.client?.name ? `${project.name}, ${project.client.name}` : project.name}
             </span>
           )}
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
           {priority && priority.variant !== "info" && priority.variant !== "neutral" && (
-            <Badge variant={priority.variant} className="rounded px-1.5 py-0 text-[10px]">
+            <Badge variant={priority.variant} className="rounded px-1.5 py-0 text-xs">
               {priority.label}
             </Badge>
           )}

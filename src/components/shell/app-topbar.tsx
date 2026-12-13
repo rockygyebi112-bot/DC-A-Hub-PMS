@@ -64,8 +64,7 @@ export function AppTopbar({
   return (
     <header
       className={cn(
-        "sticky top-0 z-20 border-b border-border bg-background/80",
-        "supports-[backdrop-filter]:backdrop-blur-md",
+        "sticky top-0 z-20 border-b border-border bg-background",
         // Respect the iOS notch / dynamic island on mobile.
         "pt-[env(safe-area-inset-top)]",
       )}

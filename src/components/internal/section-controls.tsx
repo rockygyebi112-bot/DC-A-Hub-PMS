@@ -183,7 +183,7 @@ export function SectionHeading({
       </span>
       <span className="text-xs tabular-nums text-muted-foreground">{count}</span>
       {archived && (
-        <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+        <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
           Archived
         </span>
       )}
@@ -193,7 +193,7 @@ export function SectionHeading({
             type="button"
             onClick={restore}
             disabled={pending}
-            className="inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50"
+            className="inline-flex shrink-0 items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50"
           >
             <ArchiveRestore className="size-3" />
             Restore

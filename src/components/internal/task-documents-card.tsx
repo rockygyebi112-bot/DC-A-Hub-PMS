@@ -69,7 +69,7 @@ export function TaskDocumentsCard({
           <Paperclip className="size-4" />
           Documents
         </h2>
-        <span className="text-[11px] text-muted-foreground">
+        <span className="text-xs text-muted-foreground">
           {proofs.length} {proofs.length === 1 ? 'item' : 'items'}
         </span>
       </header>
@@ -143,13 +143,13 @@ function DocumentRow({
           <span className="block truncate text-sm font-medium text-foreground">
             {proof.file_name}
           </span>
-          <span className="block truncate text-[11px] text-muted-foreground">
+          <span className="block truncate text-xs text-muted-foreground">
             Uploaded {formatShortDate(proof.created_at)}
-            {proof.uploaderName ? ` · ${proof.uploaderName}` : ''}
-            {proof.caption ? ` · ${proof.caption}` : ''}
+            {proof.uploaderName ? ` by ${proof.uploaderName}` : ''}
+            {proof.caption ? `. ${proof.caption}` : ''}
           </span>
         </span>
-        <span className="ml-2 flex shrink-0 items-center gap-2 text-[11px] text-muted-foreground">
+        <span className="ml-2 flex shrink-0 items-center gap-2 text-xs text-muted-foreground">
           {commentCount > 0 && (
             <span className="inline-flex items-center gap-1">
               <MessageSquare className="size-3.5" />
@@ -189,7 +189,7 @@ function DocumentRow({
         <div className="space-y-4">
           <div className="flex items-center justify-between gap-2 rounded-lg border bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
             <span className="min-w-0 truncate">
-              {proof.size_bytes ? `${formatBytes(proof.size_bytes)} · ` : ''}
+              {proof.size_bytes ? `${formatBytes(proof.size_bytes)}, ` : ''}
               Uploaded {formatShortDate(proof.created_at)}
               {proof.uploaderName ? ` by ${proof.uploaderName}` : ''}
             </span>
@@ -200,7 +200,7 @@ function DocumentRow({
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+            <h3 className="text-xs font-semibold text-muted-foreground">
               Comments
             </h3>
             <CommentList

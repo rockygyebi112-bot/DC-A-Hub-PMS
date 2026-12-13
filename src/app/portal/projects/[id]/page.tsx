@@ -96,7 +96,7 @@ export default async function PortalProjectPage({
             <div className="mt-3">
               <Link
                 href={`/portal/projects/${project.id}/workplan`}
-                className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
               >
                 View full workplan
                 <ArrowRight className="size-3" />

@@ -39,11 +39,11 @@ export function WorkplanCard({
       <div className="grid grid-cols-2 gap-3">
         <div>
           <p className="font-heading text-2xl font-bold tracking-tight">{phases}</p>
-          <p className="text-[11px] text-muted-foreground">Phases</p>
+          <p className="text-xs text-muted-foreground">Phases</p>
         </div>
         <div>
           <p className="font-heading text-2xl font-bold tracking-tight">{activities}</p>
-          <p className="text-[11px] text-muted-foreground">Total activities</p>
+          <p className="text-xs text-muted-foreground">Total activities</p>
         </div>
       </div>
     </PortalCard>
@@ -100,7 +100,7 @@ function ActivityStatusRow({
   return (
     <div className="flex items-center gap-2">
       <span className={cn("size-1.5 shrink-0 rounded-full", dot)} aria-hidden />
-      <span className="min-w-0 flex-1 truncate text-[11px] text-muted-foreground">
+      <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
         {label}
       </span>
       <div className="h-1 w-10 shrink-0 overflow-hidden rounded-full bg-muted">

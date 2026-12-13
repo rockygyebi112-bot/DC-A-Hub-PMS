@@ -61,6 +61,7 @@ export function FilterChips({
             type="button"
             onClick={() => (isEmpty ? undefined : go(it.value))}
             disabled={isEmpty}
+            aria-pressed={selected}
             className={cn(
               "shrink-0 rounded-full border px-3 py-1 text-xs font-medium transition-colors",
               selected
@@ -69,7 +70,10 @@ export function FilterChips({
               isEmpty && "opacity-50 cursor-not-allowed hover:bg-background",
             )}
           >
-            {count != null ? `${it.label} · ${count}` : it.label}
+            {it.label}
+            {count != null && (
+              <span className="font-mono tabular-nums">{count}</span>
+            )}
           </button>
         );
       })}

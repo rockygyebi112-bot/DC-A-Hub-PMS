@@ -107,7 +107,7 @@ export default async function WorkspaceProjectPage({
             <span>{project.name}</span>
           </span>
         }
-        subtitle={`${project.client?.name ?? "Client"} · ${project.code}`}
+        subtitle={<>{project.client?.name ?? "Client"} <span className="font-mono">{project.code}</span></>}
         backFallbackHref="/workspace"
         action={
           <div className="flex flex-wrap items-center gap-2">
@@ -241,7 +241,7 @@ export default async function WorkspaceProjectPage({
               {evaluation && (
                 <Link
                   href={`/workspace/projects/${id}/dashboard`}
-                  className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-muted px-3 py-1 text-sm font-medium whitespace-nowrap text-muted-foreground transition-all hover:text-foreground [&_svg]:size-4 [&_svg]:shrink-0"
+                  className="inline-flex min-h-8 items-center justify-center gap-1.5 rounded-lg border border-transparent bg-muted px-3 py-1 text-sm font-medium whitespace-nowrap text-muted-foreground transition-[color,background-color,border-color] hover:text-foreground [&_svg]:size-4 [&_svg]:shrink-0"
                 >
                   <BarChart3 />
                   Data Collection
@@ -249,7 +249,7 @@ export default async function WorkspaceProjectPage({
               )}
             </div>
             <span className="text-xs text-muted-foreground">
-              {phases.length} phases · {activities.length} activities
+              {phases.length} phases, {activities.length} activities
             </span>
           </div>
 

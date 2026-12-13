@@ -26,7 +26,7 @@ export default async function PortalProjectWorkplanPage({
     <div className="space-y-6">
       <PageHeader
         backFallbackHref={`/portal/projects/${project.id}`}
-        title={`${project.name} · Workplan`}
+        title={`Workplan for ${project.name}`}
         subtitle={`${doneActivities} of ${totalActivities} activities completed across ${phases.length} phase${phases.length === 1 ? "" : "s"}.`}
       />
 

@@ -28,7 +28,7 @@ export function UpdatesCard({
                     {u.actor}
                   </span>
                   {i === 0 && (
-                    <span className="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-emerald-700">
+                    <span className="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-700">
                       Latest
                     </span>
                   )}

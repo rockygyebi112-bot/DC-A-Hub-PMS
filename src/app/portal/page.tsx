@@ -7,14 +7,10 @@ import { PageHeader } from "@/components/admin/ui/page-header";
 import { SectionCard } from "@/components/admin/ui/section-card";
 import { StatusPill } from "@/components/admin/ui/status-pill";
 import { ProjectProgress } from "@/components/workspace/project-progress";
-import { getCurrentProfile } from "@/lib/auth/get-current-profile";
 import { listPortalProjects } from "@/lib/portal/queries";
 
 export default async function PortalHome() {
-  const [profile, projects] = await Promise.all([
-    getCurrentProfile(),
-    listPortalProjects(),
-  ]);
+  const projects = await listPortalProjects();
 
   if (projects.length === 1) redirect(`/portal/projects/${projects[0].id}`);
 
@@ -22,7 +18,7 @@ export default async function PortalHome() {
     <div>
       <PageHeader
         title="Your projects"
-        subtitle={`${profile?.fullName ?? "Welcome"} · live progress from DC&A Hub`}
+        subtitle="Live progress on your projects, kept up to date by the DC&A Hub team"
       />
 
       {projects.length === 0 ? (

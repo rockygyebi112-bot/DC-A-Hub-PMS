@@ -46,7 +46,7 @@ export function WorkplanProgressTable({
   });
 
   return (
-    <section className="rounded-[14px] border bg-card shadow-card">
+    <section className="rounded-xl border bg-card shadow-card">
       <header className="border-b px-5 py-4">
         <h2 className="font-heading text-sm font-semibold tracking-tight">
           Workplan progress
@@ -61,7 +61,7 @@ export function WorkplanProgressTable({
         </div>
       ) : (
         <div>
-          <div className="hidden border-b bg-muted/40 px-5 py-2 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground sm:grid sm:grid-cols-[minmax(0,2.2fr)_minmax(0,2.6fr)_auto] sm:gap-4">
+          <div className="hidden border-b bg-muted/40 px-5 py-2 text-xs font-semibold text-muted-foreground sm:grid sm:grid-cols-[minmax(0,2.2fr)_minmax(0,2.6fr)_auto] sm:gap-4">
             <span>Phase</span>
             <span>Progress</span>
             <span>Status</span>
@@ -74,24 +74,24 @@ export function WorkplanProgressTable({
               >
                 <div className="min-w-0">
                   <p className="text-sm font-medium">{phase.name}</p>
-                  <p className="mt-0.5 text-[11px] text-muted-foreground">
+                  <p className="mt-0.5 text-xs text-muted-foreground">
                     {done} / {total} activit{total === 1 ? "y" : "ies"}
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
                     <div
-                      className={cn("h-full rounded-full transition-all", BAR_COLOR[status])}
+                      className={cn("h-full rounded-full transition-[width]", BAR_COLOR[status])}
                       style={{ width: `${percent}%` }}
                     />
                   </div>
-                  <span className="w-10 shrink-0 text-right text-[11px] font-semibold tabular-nums text-muted-foreground">
+                  <span className="w-10 shrink-0 text-right text-xs font-semibold tabular-nums text-muted-foreground">
                     {percent}%
                   </span>
                 </div>
                 <span
                   className={cn(
-                    "justify-self-start whitespace-nowrap rounded-full border px-2 py-0.5 text-[11px] font-medium",
+                    "justify-self-start whitespace-nowrap rounded-full border px-2 py-0.5 text-xs font-medium",
                     STATUS_STYLE[status],
                   )}
                 >

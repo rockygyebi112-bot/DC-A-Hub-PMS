@@ -68,7 +68,7 @@ export default async function ProjectBudgetPage({
               />
             </div>
             <p className="text-sm text-muted-foreground">
-              {project.name} · {project.code}
+              {project.name} <span className="font-mono text-xs">{project.code}</span>
             </p>
           </div>
           <ExpenseForm
@@ -127,7 +127,7 @@ export default async function ProjectBudgetPage({
       {/* Expenses */}
       <SectionCard
         title="Expenses"
-        description={`${expenses.length} entr${expenses.length === 1 ? "y" : "ies"} · most recent first`}
+        description={`${expenses.length} entr${expenses.length === 1 ? "y" : "ies"}, most recent first`}
         action={
           expenses.length > 0 ? (
             <ExpenseForm

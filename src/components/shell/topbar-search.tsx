@@ -137,7 +137,7 @@ export function TopbarSearch({
     const activityItems: SearchItem[] = activities.map((a) => ({
       href: `${activityHrefBase}/projects/${a.project_id}/activities/${a.id}`,
       label: a.name,
-      group: `Activity · ${a.project_name}`,
+      group: `Activities in ${a.project_name}`,
     }));
     // Only merge server results that belong to the CURRENT query; stale ones
     // from a previous keystroke are dropped.
@@ -195,7 +195,7 @@ export function TopbarSearch({
               next.push({
                 href: `${activityHrefBase}/projects/${a.project_id}/activities/${a.id}`,
                 label: a.name,
-                group: `Activity · ${a.project_name}`,
+                group: `Activities in ${a.project_name}`,
               });
             }
           }
@@ -340,7 +340,7 @@ export function TopbarSearch({
                     >
                       <span className="min-w-0 truncate">{item.label}</span>
                       {item.group && (
-                        <span className="shrink-0 text-[11px] text-muted-foreground">
+                        <span className="shrink-0 text-xs text-muted-foreground">
                           {item.group}
                         </span>
                       )}

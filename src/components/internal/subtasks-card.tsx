@@ -43,13 +43,13 @@ export function SubtasksCard({
             <button
               type="button"
               onClick={() => setShowArchived((v) => !v)}
-              className="text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               {showArchived ? 'Hide' : 'Show'} archived ({archived.length})
             </button>
           )}
           {active.length > 0 && (
-            <span className="text-[11px] tabular-nums text-muted-foreground">
+            <span className="text-xs tabular-nums text-muted-foreground">
               {done}/{active.length} done
             </span>
           )}
@@ -137,7 +137,7 @@ function SubtaskRow({
         {subtask.title}
       </span>
       {archived && (
-        <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+        <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-xs font-medium text-muted-foreground">
           Archived
         </span>
       )}

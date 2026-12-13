@@ -213,7 +213,7 @@ function ArchivedTaskFooter({
       <form action={restore} className="flex">
         <button
           type="submit"
-          className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+          className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
         >
           <ArchiveRestore className="size-3" />
           Restore

@@ -138,7 +138,7 @@ export function CommentComposer({
     <form
       ref={formRef}
       action={submit}
-      className="relative rounded-2xl border bg-background p-2.5 pl-3 transition-shadow focus-within:shadow-sm focus-within:ring-2 focus-within:ring-primary/15"
+      className="relative rounded-xl border bg-background p-2.5 pl-3 transition-shadow focus-within:shadow-sm focus-within:ring-2 focus-within:ring-primary/15"
     >
       <div className="flex items-start gap-3">
         <UserAvatar

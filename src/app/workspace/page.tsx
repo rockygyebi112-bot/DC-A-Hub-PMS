@@ -150,7 +150,7 @@ async function WorkspaceBody({
         />
       </div>
 
-      <div className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+      <div className="overflow-hidden rounded-xl border bg-card shadow-sm">
         <div className="px-4 pt-4 md:px-6">
           <ProjectsToolbar total={projects.length} />
         </div>
@@ -203,7 +203,7 @@ function WorkspaceBodySkeleton() {
           <div key={i} className="h-[92px] animate-pulse rounded-xl border bg-muted/40" />
         ))}
       </div>
-      <div className="h-[420px] animate-pulse rounded-2xl border bg-muted/40" />
+      <div className="h-[420px] animate-pulse rounded-xl border bg-muted/40" />
     </div>
   );
 }
@@ -229,12 +229,12 @@ function ListView({ projects }: { projects: Awaited<ReturnType<typeof listWorksp
                     <StatusPill status={p.status as "planning" | "active" | "paused" | "completed"} />
                   </div>
                   <p className="truncate text-xs text-muted-foreground">
-                    {p.client?.name ?? "No client"} · {p.code}
+                    {p.client?.name ?? "No client"} <span className="font-mono">{p.code}</span>
                   </p>
                 </div>
               </div>
               <ProjectProgress done={p.doneCount} total={p.totalCount} />
-              <div className="flex items-center justify-between text-[11px] text-muted-foreground">
+              <div className="flex items-center justify-between text-xs text-muted-foreground">
                 <span>
                   {p.end_date ? `Due ${formatProjectDate(p.end_date)}` : "No deadline"}
                 </span>
@@ -249,7 +249,7 @@ function ListView({ projects }: { projects: Awaited<ReturnType<typeof listWorksp
       <div className="hidden overflow-x-auto md:block">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b bg-muted/40 text-left text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+          <tr className="border-b bg-muted/40 text-left text-xs font-semibold text-muted-foreground">
             <th className="px-2 py-2.5">Project Name</th>
             <th className="px-2 py-2.5">Start Date</th>
             <th className="px-2 py-2.5">Deadline</th>
@@ -268,7 +268,7 @@ function ListView({ projects }: { projects: Awaited<ReturnType<typeof listWorksp
                   <div className="min-w-0">
                     <div className="truncate font-medium group-hover:underline">{p.name}</div>
                     <div className="truncate text-xs text-muted-foreground">
-                      {p.client?.name ?? "No client"} · {p.code}
+                      {p.client?.name ?? "No client"} <span className="font-mono">{p.code}</span>
                     </div>
                   </div>
                 </Link>
@@ -323,7 +323,7 @@ function CardsView({ projects }: { projects: Awaited<ReturnType<typeof listWorks
                 <StatusPill status={p.status as "planning" | "active" | "paused" | "completed"} />
               </div>
               <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                {p.client?.name ?? "No client"} · {p.code}
+                {p.client?.name ?? "No client"} <span className="font-mono">{p.code}</span>
               </p>
             </div>
           </div>

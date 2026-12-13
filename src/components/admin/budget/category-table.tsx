@@ -58,7 +58,7 @@ export function CategoryTable({
           return (
             <li
               key={cat.id}
-              className="rounded-[12px] border bg-card p-3 text-sm"
+              className="rounded-lg border bg-card p-3 text-sm"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
@@ -88,7 +88,7 @@ export function CategoryTable({
                   </form>
                 </div>
               </div>
-              <div className="mt-3 grid grid-cols-3 gap-2 text-[11px]">
+              <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
                 <div>
                   <p className="text-muted-foreground">Allocated</p>
                   <p className="font-medium tabular-nums">{formatMoney(allocated, currency)}</p>
@@ -107,13 +107,13 @@ export function CategoryTable({
               <div className="mt-2 flex items-center gap-2">
                 <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
                   <div
-                    className={cn("h-full rounded-full transition-all", barColor)}
+                    className={cn("h-full rounded-full transition-[width]", barColor)}
                     style={{ width: `${barWidth}%` }}
                   />
                 </div>
                 <span
                   className={cn(
-                    "w-12 text-right text-[11px] font-semibold tabular-nums",
+                    "w-12 text-right text-xs font-semibold tabular-nums",
                     over ? "text-red-600" : "text-muted-foreground",
                   )}
                 >
@@ -125,9 +125,9 @@ export function CategoryTable({
         })}
       </ul>
 
-      <div className="hidden overflow-hidden rounded-[12px] border md:block">
+      <div className="hidden overflow-hidden rounded-lg border md:block">
       <table className="w-full text-sm">
-        <thead className="border-b bg-muted/40 text-[11px] uppercase tracking-wide text-muted-foreground">
+        <thead className="border-b bg-muted/40 text-xs text-muted-foreground">
           <tr>
             <th className="px-4 py-2.5 text-left font-semibold">Category</th>
             <th className="px-4 py-2.5 text-right font-semibold">Allocated</th>
@@ -164,7 +164,7 @@ export function CategoryTable({
               <tr key={cat.id} className="hover:bg-muted/30">
                 <td className="px-4 py-3">
                   <div className="font-medium">{cat.name}</div>
-                  <div className="text-[11px] text-muted-foreground">
+                  <div className="text-xs text-muted-foreground">
                     {cat.expense_count} expense{cat.expense_count === 1 ? "" : "s"}
                   </div>
                 </td>
@@ -186,13 +186,13 @@ export function CategoryTable({
                   <div className="flex items-center gap-2">
                     <div className="h-1.5 w-32 overflow-hidden rounded-full bg-muted">
                       <div
-                        className={cn("h-full rounded-full transition-all", barColor)}
+                        className={cn("h-full rounded-full transition-[width]", barColor)}
                         style={{ width: `${barWidth}%` }}
                       />
                     </div>
                     <span
                       className={cn(
-                        "w-12 text-[11px] font-semibold tabular-nums",
+                        "w-12 text-xs font-semibold tabular-nums",
                         over ? "text-red-600" : "text-muted-foreground",
                       )}
                     >

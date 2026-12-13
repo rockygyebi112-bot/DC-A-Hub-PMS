@@ -53,7 +53,7 @@ export function RecentProjectsList({
         {viewAllHref && (
           <Link
             href={viewAllHref}
-            className="text-xs font-medium text-primary hover:underline"
+            className="text-xs font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
           >
             View all
           </Link>
@@ -76,7 +76,7 @@ export function RecentProjectsList({
                   <div className="flex items-center gap-3 sm:flex-1 sm:min-w-0">
                     <span
                       className={cn(
-                        "kpi-tile size-9 shrink-0 rounded-[10px]",
+                        "kpi-tile size-9 shrink-0 rounded-lg",
                         TILE[p.accent],
                       )}
                     >
@@ -89,7 +89,7 @@ export function RecentProjectsList({
                           className="max-h-6 w-auto max-w-7 object-contain"
                         />
                       ) : (
-                        <span className="text-[10px] font-semibold tracking-tight">
+                        <span className="text-xs font-semibold tracking-tight">
                           {initialsOf(logoLabel)}
                         </span>
                       )}

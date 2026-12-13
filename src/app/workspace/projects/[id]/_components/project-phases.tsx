@@ -56,9 +56,9 @@ export function ProjectPhases({
                     {phase.name}
                   </h3>
                   <StatusPill status={phaseStatus} />
-                  <span className="font-mono text-[10px] text-muted-foreground">
+                  <span className="font-mono text-xs text-muted-foreground">
                     {done}/{total} done
-                    {inProgress > 0 ? ` · ${inProgress} in progress` : ""}
+                    {inProgress > 0 ? `, ${inProgress} in progress` : ""}
                   </span>
                 </div>
                 {(phase.start_date || phase.end_date || phase.description) && (
@@ -66,7 +66,7 @@ export function ProjectPhases({
                     {phase.start_date || phase.end_date
                       ? `${phase.start_date ?? "TBD"} – ${phase.end_date ?? "TBD"}`
                       : ""}
-                    {phase.description ? ` · ${phase.description}` : ""}
+                    {phase.description ? <span className="block">{phase.description}</span> : null}
                   </p>
                 )}
                 <div className="progress-bar-track mt-3">
@@ -75,7 +75,7 @@ export function ProjectPhases({
               </div>
               <div className="text-right">
                 <div className="stat-number text-2xl leading-none">{pct}%</div>
-                <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                <p className="text-xs text-muted-foreground">
                   complete
                 </p>
               </div>
@@ -105,12 +105,12 @@ export function ProjectPhases({
                             </span>
                           )}
                         </p>
-                        <p className="mt-0.5 flex flex-wrap gap-2 text-xs text-muted-foreground">
+                        <p className="mt-0.5 text-xs text-muted-foreground">
                           <span>{activity.planned_date ?? "No date"}</span>
-                          {activity.responsible && <span>· {activity.responsible}</span>}
+                          {activity.responsible && <span>, {activity.responsible}</span>}
                           {activity.proofCount > 0 && (
                             <span>
-                              · {activity.proofCount} document
+                              , {activity.proofCount} document
                               {activity.proofCount === 1 ? "" : "s"}
                             </span>
                           )}

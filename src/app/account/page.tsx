@@ -53,7 +53,7 @@ export default async function AccountPage() {
         <NameForm initial={account.fullName} />
         <dl className="mt-6 grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
           <div>
-            <dt className="text-xs uppercase tracking-wider text-muted-foreground">
+            <dt className="text-xs text-muted-foreground">
               Role
             </dt>
             <dd className="mt-1 font-medium">
@@ -61,13 +61,13 @@ export default async function AccountPage() {
             </dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wider text-muted-foreground">
+            <dt className="text-xs text-muted-foreground">
               Member since
             </dt>
             <dd className="mt-1 font-medium">{formatDate(account.createdAt)}</dd>
           </div>
           <div>
-            <dt className="text-xs uppercase tracking-wider text-muted-foreground">
+            <dt className="text-xs text-muted-foreground">
               Last sign-in
             </dt>
             <dd className="mt-1 font-medium">{formatDate(account.lastSignInAt)}</dd>

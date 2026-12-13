@@ -29,15 +29,15 @@ function KpiCard({
     bad: "bg-red-50 text-red-700",
   };
   return (
-    <div className="rounded-[14px] border bg-card p-4 shadow-card">
+    <div className="rounded-xl border bg-card p-4 shadow-card">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+          <p className="text-xs font-semibold text-muted-foreground">
             {label}
           </p>
           <p className="font-heading text-xl font-bold tracking-tight">{value}</p>
           {hint && (
-            <p className="text-[11px] text-muted-foreground">{hint}</p>
+            <p className="text-xs text-muted-foreground">{hint}</p>
           )}
         </div>
         <span className={cn("kpi-tile shrink-0", toneClasses[tone])}>
@@ -84,7 +84,7 @@ export function BudgetKpis({ summary }: { summary: BudgetSummary }) {
       <KpiCard
         label="Expenses"
         value={String(summary.expenseCount)}
-        hint={`${summary.categoryCount} categor${summary.categoryCount === 1 ? "y" : "ies"} · ${summary.overBudgetCategories} over`}
+        hint={`${summary.categoryCount} categor${summary.categoryCount === 1 ? "y" : "ies"}, ${summary.overBudgetCategories} over budget`}
         icon={Receipt}
         tone={summary.overBudgetCategories > 0 ? "warn" : "default"}
       />
@@ -102,7 +102,7 @@ export function BudgetMasterBar({ summary }: { summary: BudgetSummary }) {
   const remainPct = Math.max(0, 100 - incurredPct - plannedPct);
 
   return (
-    <div className="rounded-[14px] border bg-card p-4 shadow-card">
+    <div className="rounded-xl border bg-card p-4 shadow-card">
       <div className="mb-2 flex items-center justify-between text-xs">
         <span className="font-semibold">Budget utilisation</span>
         <span className="text-muted-foreground">
@@ -123,18 +123,18 @@ export function BudgetMasterBar({ summary }: { summary: BudgetSummary }) {
           title="Remaining"
         />
       </div>
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
         <span className="inline-flex items-center gap-1">
           <span className="size-2 rounded-full" style={{ background: "var(--status-on-track)" }} />
-          Spent · {formatMoney(summary.spent, summary.currency)}
+          Spent <span className="font-medium tabular-nums text-foreground">{formatMoney(summary.spent, summary.currency)}</span>
         </span>
         <span className="inline-flex items-center gap-1">
           <span className="size-2 rounded-full" style={{ background: "var(--status-at-risk)" }} />
-          Planned · {formatMoney(summary.byStatus.planned, summary.currency)}
+          Planned <span className="font-medium tabular-nums text-foreground">{formatMoney(summary.byStatus.planned, summary.currency)}</span>
         </span>
         <span className="inline-flex items-center gap-1">
           <span className="size-2 rounded-full bg-muted-foreground/30" />
-          Remaining · {formatMoney(Math.max(0, summary.remaining), summary.currency)}
+          Remaining <span className="font-medium tabular-nums text-foreground">{formatMoney(Math.max(0, summary.remaining), summary.currency)}</span>
         </span>
       </div>
     </div>

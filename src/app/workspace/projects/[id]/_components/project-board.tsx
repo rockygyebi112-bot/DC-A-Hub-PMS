@@ -115,12 +115,12 @@ function BoardActivityCard({
         <ActivityStatus status={activity.status} />
       </div>
       <div className="mt-3 flex items-center justify-between gap-2">
-        <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
+        <div className="min-w-0 truncate text-xs text-muted-foreground">
           <span>{activity.planned_date ?? "No date"}</span>
-          {activity.responsible && <span>· {activity.responsible}</span>}
+          {activity.responsible && <span>, {activity.responsible}</span>}
           {activity.proofCount > 0 && (
             <span>
-              · {activity.proofCount} document{activity.proofCount === 1 ? "" : "s"}
+              , {activity.proofCount} document{activity.proofCount === 1 ? "" : "s"}
             </span>
           )}
         </div>

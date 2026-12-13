@@ -122,7 +122,7 @@ export function UploadsGate({
 
   if (documents === null) {
     return (
-      <div className="mx-auto w-full max-w-xl rounded-[14px] border bg-card p-6 shadow-card">
+      <div className="mx-auto w-full max-w-xl rounded-xl border bg-card p-6 shadow-card">
         <div className="flex items-start gap-3">
           <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
             <Lock className="size-5" />
@@ -227,7 +227,7 @@ export function UploadsGate({
 
   if (documents.length === 0) {
     return (
-      <div className="rounded-[14px] border bg-card p-8 text-center text-sm text-muted-foreground shadow-card">
+      <div className="rounded-xl border bg-card p-8 text-center text-sm text-muted-foreground shadow-card">
         No uploads have been shared for this project yet.
       </div>
     );
@@ -238,7 +238,7 @@ export function UploadsGate({
       {groups.map((group) => (
         <section
           key={group.phaseName}
-          className="rounded-[14px] border bg-card shadow-card"
+          className="rounded-xl border bg-card shadow-card"
         >
           <header className="border-b px-5 py-3">
             <h3 className="font-heading text-sm font-semibold tracking-tight">
@@ -248,7 +248,7 @@ export function UploadsGate({
           <div className="divide-y">
             {group.activities.map((activity) => (
               <div key={activity.activityId} className="px-5 py-4">
-                <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+                <p className="text-xs font-medium text-muted-foreground">
                   {activity.activityName}
                 </p>
                 <ul className="mt-2 space-y-2">
@@ -278,13 +278,13 @@ export function UploadsGate({
                           </span>
                           <div className="min-w-0 flex-1">
                             <p className="truncate font-medium">{doc.fileName}</p>
-                            <div className="mt-0.5 flex items-center gap-2 text-[11px] text-muted-foreground">
-                              <span className="rounded border px-1.5 py-px font-mono text-[10px] font-semibold tracking-wide">
+                            <div className="mt-0.5 flex items-center gap-2 text-xs text-muted-foreground">
+                              <span className="rounded border px-1.5 py-px font-mono text-xs font-semibold tracking-wide">
                                 {pill}
                               </span>
                               <span>{formatDate(doc.createdAt)}</span>
                               {doc.caption && (
-                                <span className="truncate">· {doc.caption}</span>
+                                <span className="truncate">{doc.caption}</span>
                               )}
                             </div>
                           </div>

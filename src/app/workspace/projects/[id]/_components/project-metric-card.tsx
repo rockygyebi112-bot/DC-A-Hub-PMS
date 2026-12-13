@@ -12,7 +12,7 @@ export function ProjectMetricCard({
 }) {
   return (
     <div className="rounded-xl border bg-card p-4 shadow-sm">
-      <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+      <p className="mb-2 text-xs font-semibold text-muted-foreground">
         {title}
       </p>
       {children}

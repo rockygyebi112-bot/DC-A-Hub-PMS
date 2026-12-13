@@ -109,7 +109,7 @@ export default async function ProjectEvaluationPage({
               />
             </div>
             <p className="text-sm text-muted-foreground">
-              {project.name} · {project.code}
+              {project.name} <span className="font-mono text-xs">{project.code}</span>
             </p>
           </div>
         </div>

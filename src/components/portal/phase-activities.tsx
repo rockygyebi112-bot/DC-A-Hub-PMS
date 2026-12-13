@@ -72,7 +72,7 @@ export function PhaseActivities({
                   )}
                   {activity.proofCount > 0 && (
                     <span className="inline-flex items-center gap-1">
-                      · <FileCheck2 className="size-3" />
+                      <FileCheck2 className="size-3" aria-hidden />
                       {activity.proofCount} document
                       {activity.proofCount === 1 ? "" : "s"}
                     </span>

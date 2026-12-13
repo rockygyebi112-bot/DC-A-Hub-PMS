@@ -64,7 +64,7 @@ function PhaseHeader({
               style={{ width: `${percent}%` }}
             />
           </div>
-          <span className="w-9 shrink-0 text-right text-[11px] font-semibold tabular-nums">
+          <span className="w-9 shrink-0 text-right text-xs font-semibold tabular-nums">
             {percent}%
           </span>
         </div>
@@ -96,7 +96,7 @@ function ActivityCard({ activity }: { activity: WVActivity }) {
         </div>
         <PriorityDot p={activity.priority ?? "medium"} />
       </div>
-      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 pl-6 text-[11px] text-muted-foreground">
+      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 pl-6 text-xs text-muted-foreground">
         <span className="inline-flex items-center gap-1.5">
           <UserAvatar name={assigneeName} email={assigneeEmail} size="sm" />
           <span className="text-foreground/80">{assigneeName}</span>
@@ -164,7 +164,7 @@ function ActivityRow({ activity }: { activity: WVActivity }) {
       <td className="px-3 py-3 align-top">
         <span className="inline-flex items-center gap-1 text-[12px] text-foreground/80">
           <FileText className="size-3.5 text-rose-500" />
-          <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-semibold tabular-nums">
+          <span className="rounded bg-muted px-1.5 py-0.5 text-xs font-semibold tabular-nums">
             +{activity.proofCount}
           </span>
         </span>
@@ -209,7 +209,7 @@ export function WorkplanCard({
   const q = search.trim().toLowerCase();
 
   return (
-    <section className="rounded-[16px] border border-border bg-card shadow-card">
+    <section className="rounded-xl border border-border bg-card shadow-card">
       <header className="flex flex-wrap items-start justify-between gap-3 border-b border-border px-5 py-4">
         <div className="space-y-0.5">
           <h2 className="font-heading text-base font-semibold tracking-tight">
@@ -284,37 +284,37 @@ export function WorkplanCard({
                       <thead>
                         <tr className="border-b border-border bg-muted/30">
                           <th
-                            className="px-5 py-2.5 text-left text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground"
+                            className="px-5 py-2.5 text-left text-xs font-semibold text-muted-foreground"
                             style={{ width: "32%" }}
                           >
                             Activity
                           </th>
                           <th
-                            className="px-3 py-2.5 text-left text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground"
+                            className="px-3 py-2.5 text-left text-xs font-semibold text-muted-foreground"
                             style={{ width: "18%" }}
                           >
                             Assignee
                           </th>
                           <th
-                            className="px-3 py-2.5 text-left text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground"
+                            className="px-3 py-2.5 text-left text-xs font-semibold text-muted-foreground"
                             style={{ width: "13%" }}
                           >
                             Due date
                           </th>
                           <th
-                            className="px-3 py-2.5 text-left text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground"
+                            className="px-3 py-2.5 text-left text-xs font-semibold text-muted-foreground"
                             style={{ width: "16%" }}
                           >
                             Status
                           </th>
                           <th
-                            className="px-3 py-2.5 text-left text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground"
+                            className="px-3 py-2.5 text-left text-xs font-semibold text-muted-foreground"
                             style={{ width: "9%" }}
                           >
                             Evidence
                           </th>
                           <th
-                            className="px-3 py-2.5 text-left text-[10.5px] font-semibold uppercase tracking-wide text-muted-foreground"
+                            className="px-3 py-2.5 text-left text-xs font-semibold text-muted-foreground"
                             style={{ width: "8%" }}
                           >
                             Priority

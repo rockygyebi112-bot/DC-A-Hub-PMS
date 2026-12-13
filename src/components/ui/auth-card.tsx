@@ -6,9 +6,8 @@ interface AuthCardProps {
 }
 
 /**
- * Frosted form card for the auth pages. It floats on the photographic stage
- * (see AuthStage) and samples it through a backdrop blur, so the surface,
- * its elevation and its whole light-on-dark token set come from the
+ * Solid navy form panel for the auth pages, set on the photographic stage
+ * (see AuthStage). The surface and its light-on-dark token set come from the
  * `.auth-glass` scope in globals.css rather than the theme.
  *
  * The logo lives in the auth layout's header, not in this card: on the stage
@@ -17,7 +16,7 @@ interface AuthCardProps {
  */
 export function AuthCard({ title, description, children, footer }: AuthCardProps) {
   return (
-    <div className="auth-glass w-full max-w-sm rounded-3xl p-6 sm:p-8">
+    <div className="auth-glass w-full max-w-sm rounded-xl p-6 sm:p-8">
       <div className="mb-6 space-y-1.5">
         <h1 className="font-heading text-2xl font-semibold tracking-tight text-foreground">
           {title}

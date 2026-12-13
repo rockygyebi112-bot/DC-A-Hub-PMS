@@ -61,7 +61,7 @@ export function ActivityFeedCard({
         {viewAllHref && (
           <Link
             href={viewAllHref}
-            className="text-xs font-medium text-primary hover:underline"
+            className="text-xs font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
           >
             View all
           </Link>
@@ -87,7 +87,7 @@ export function ActivityFeedCard({
                   <span className="font-semibold">{item.actorName}</span>{" "}
                   <span className="text-muted-foreground">{item.message}</span>
                 </p>
-                <p className="mt-0.5 text-[11px] text-muted-foreground">
+                <p className="mt-0.5 text-xs text-muted-foreground">
                   {relative(item.createdAt)}
                 </p>
               </div>

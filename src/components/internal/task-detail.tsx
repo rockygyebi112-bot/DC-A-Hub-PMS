@@ -432,7 +432,7 @@ export function TaskDetail({
 function Property({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <Label className="mb-1.5 block text-xs font-semibold uppercase text-muted-foreground">
+      <Label className="mb-1.5 block text-xs font-semibold text-muted-foreground">
         {label}
       </Label>
       {children}

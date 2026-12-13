@@ -241,7 +241,7 @@ export function NotificationsBell({
             <p className="font-heading text-sm font-semibold tracking-tight">
               Notifications
             </p>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="text-xs text-muted-foreground">
               {unreadCount > 0
                 ? `${unreadCount} unread update${unreadCount === 1 ? "" : "s"}`
                 : "All caught up"}
@@ -309,16 +309,16 @@ export function NotificationsBell({
                           </>
                         )}
                       </p>
-                      <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                      <p className="mt-0.5 truncate text-xs text-muted-foreground">
                         {/* activity_log rows always belong to a project; a
                             user_notification carries a section name that may be
                             absent, and "Project" would be a lie there. */}
                         {entry.source === "user_notification"
                           ? entry.project_name
                           : entry.project_name ?? "Project"}
-                        {entry.actor_name ? ` · by ${entry.actor_name}` : ""}
+                        {entry.actor_name ? `, by ${entry.actor_name}` : ""}
                       </p>
-                      <p className="mt-0.5 font-mono text-[10px] text-muted-foreground">
+                      <p className="mt-0.5 font-mono text-xs text-muted-foreground">
                         {formatRelative(entry.created_at)}
                       </p>
                     </div>

@@ -153,14 +153,14 @@ export function WorkplanImportForm({ projectId }: { projectId: string }) {
           pending && "pointer-events-none opacity-60",
         )}
       >
-        <FileSpreadsheet className="mb-2 size-5 text-primary" />
+        <FileSpreadsheet className="mb-2 size-5 text-muted-foreground" />
         <span className="text-sm font-medium">
           {fileName || "Upload Excel checklist"}
         </span>
         <span className="mt-1 text-xs text-muted-foreground">
           Phase, activity, deliverable, notes, responsible, status, visibility
         </span>
-        <span className="mt-1 text-[11px] text-muted-foreground">
+        <span className="mt-1 text-xs text-muted-foreground">
           Visibility column required. Values: <code>client_visible</code> or <code>internal</code>.
         </span>
         {/* The template link is a sibling <a> rendered inside the dropzone
@@ -171,7 +171,7 @@ export function WorkplanImportForm({ projectId }: { projectId: string }) {
           href="/api/workplan/template"
           download="workplan-template.xlsx"
           onClick={(event) => event.stopPropagation()}
-          className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline"
+          className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
         >
           <Download className="size-3" />
           Download blank template
@@ -212,7 +212,7 @@ export function WorkplanImportForm({ projectId }: { projectId: string }) {
             caption:
               phase === "uploading"
                 ? fileSize > 0
-                  ? `${formatBytes(uploadedBytes)} of ${formatBytes(fileSize)} · ${progress}%`
+                  ? `${formatBytes(uploadedBytes)} of ${formatBytes(fileSize)} (${progress}%)`
                   : `${progress}%`
                 : `${formatBytes(fileSize)} sent`,
             state:
@@ -258,13 +258,13 @@ export function WorkplanImportForm({ projectId }: { projectId: string }) {
                 <p className="text-sm font-semibold leading-tight text-foreground">
                   {headerLabel}
                 </p>
-                <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                <p className="mt-0.5 truncate text-xs text-muted-foreground">
                   {fileName || "Workplan import"}
                 </p>
               </div>
               <span
                 className={cn(
-                  "shrink-0 rounded-full px-2.5 py-1 font-mono text-[11px] font-semibold tabular-nums",
+                  "shrink-0 rounded-full px-2.5 py-1 font-mono text-xs font-semibold tabular-nums",
                   phase === "done"
                     ? "bg-emerald-500/10 text-emerald-600"
                     : "bg-primary/10 text-primary",
@@ -342,7 +342,7 @@ export function WorkplanImportForm({ projectId }: { projectId: string }) {
                     </div>
                     <span
                       className={cn(
-                        "self-center text-[11px] font-medium uppercase tracking-wide",
+                        "self-center text-xs font-medium",
                         step.state === "done" && "text-emerald-600",
                         step.state === "active" && "text-primary",
                         step.state === "pending" && "text-muted-foreground/70",

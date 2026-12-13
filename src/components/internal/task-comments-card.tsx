@@ -32,7 +32,7 @@ export function TaskCommentsCard({
           <MessageSquare className="size-4" />
           Activity
         </h2>
-        <span className="text-[11px] text-muted-foreground">
+        <span className="text-xs text-muted-foreground">
           {comments.length} {comments.length === 1 ? 'comment' : 'comments'}
         </span>
       </header>

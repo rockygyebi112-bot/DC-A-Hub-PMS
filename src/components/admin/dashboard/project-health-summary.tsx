@@ -60,11 +60,11 @@ export function ProjectHealthSummary({
                 </p>
                 <div className="flex items-center gap-1.5">
                   <span className={`status-dot shrink-0 ${DOT[b.key]}`} />
-                  <span className="truncate text-[11px] font-medium text-muted-foreground">
+                  <span className="truncate text-xs font-medium text-muted-foreground">
                     {b.label}
                   </span>
                 </div>
-                <p className="text-[11px] text-muted-foreground">{pct}%</p>
+                <p className="text-xs text-muted-foreground">{pct}%</p>
               </div>
             );
           })}

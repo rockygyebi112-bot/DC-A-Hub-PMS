@@ -1,31 +1,35 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Mono, DM_Sans, Syne } from "next/font/google";
+import { Atkinson_Hyperlegible_Mono, Atkinson_Hyperlegible_Next } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { Providers } from "./providers";
 import { themeScript } from "@/lib/theme/script";
 import "./globals.css";
 
-// DM Sans carries both body copy and headings, loaded once. `--font-heading`
-// in globals.css aliases `--font-sans` so the UI reads as a single typeface.
-const dmSans = DM_Sans({
+// Atkinson Hyperlegible was drawn by the Braille Institute so the letters
+// people mix up (I l 1, O 0, rn m) stay distinct at small sizes. That suits a
+// dense project tracker read by programme staff and donor reviewers, and it
+// backs the commitments in docs/accessibility.md. The Mono sibling sets
+// project codes, slugs and counts in the same voice. Both are variable fonts,
+// self-hosted by next/font at build time: nothing loads from Google at runtime.
+const atkinson = Atkinson_Hyperlegible_Next({
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
+  // next/font has no metric overrides for Atkinson, so name the fallback
+  // stack ourselves rather than let it guess.
+  adjustFontFallback: false,
+  fallback: ["system-ui", "Segoe UI", "sans-serif"],
 });
 
-const syne = Syne({
+const atkinsonMono = Atkinson_Hyperlegible_Mono({
   subsets: ["latin"],
   display: "swap",
-  weight: ["500", "600", "700"],
-  variable: "--font-display",
-});
-
-const dmMono = DM_Mono({
-  variable: "--font-dm-mono",
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["400", "500"],
+  variable: "--font-mono-face",
+  adjustFontFallback: false,
+  fallback: ["ui-monospace", "Consolas", "monospace"],
+  // Only codes and counts use it, so it should not compete with the body
+  // face for early bandwidth.
+  preload: false,
 });
 
 // CRITICAL: without this, mobile browsers default to rendering at a 980px
@@ -40,6 +44,11 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  // Matches --background in each theme so the browser chrome sits flush.
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f7fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#16181d" },
+  ],
 };
 
 export const metadata: Metadata = {
@@ -70,7 +79,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${dmSans.variable} ${syne.variable} ${dmMono.variable} h-full antialiased`}
+      className={`${atkinson.variable} ${atkinsonMono.variable} h-full antialiased`}
     >
       <head>
         {/* Pre-paint theme application. A raw <script> in <head> runs before

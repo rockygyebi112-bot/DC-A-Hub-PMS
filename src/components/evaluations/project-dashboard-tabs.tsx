@@ -10,7 +10,7 @@ import {
 import { cn } from '@/lib/utils';
 
 const triggerBase =
-  'inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-all [&_svg]:size-4 [&_svg]:shrink-0';
+  'inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow] [&_svg]:size-4 [&_svg]:shrink-0';
 const triggerInactive =
   'text-muted-foreground hover:text-foreground';
 const triggerActive =

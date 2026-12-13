@@ -66,7 +66,7 @@ export default async function UnescoDashboardPage({
           <ul className="space-y-2">
             {access.allowed.map((item) => (
               <li key={item} className="flex flex-wrap items-center justify-between gap-2 rounded border p-3">
-                <Link className="font-medium text-primary hover:underline" href={unescoDashboardPath(item)}>
+                <Link className="font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground" href={unescoDashboardPath(item)}>
                   {unescoDashboards[item].title}
                 </Link>
                 <CopyDashboardLink path={unescoDashboardPath(item)} />

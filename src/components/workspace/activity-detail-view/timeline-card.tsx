@@ -13,7 +13,7 @@ export function TimelineCard({
 }) {
   const steps = buildLifecycle(events, status);
   return (
-    <section className="rounded-2xl border bg-card shadow-sm">
+    <section className="rounded-xl border bg-card shadow-sm">
       <header className="px-5 pt-4 pb-3">
         <h2 className="font-heading text-sm font-semibold tracking-tight">Timeline</h2>
       </header>
@@ -51,12 +51,12 @@ export function TimelineCard({
                   >
                     {step.label}
                   </p>
-                  <p className="shrink-0 text-[11px] text-muted-foreground">
+                  <p className="shrink-0 text-xs text-muted-foreground">
                     {step.when ? formatDateTime(step.when) : "—"}
                   </p>
                 </div>
                 {step.actor && (
-                  <p className="mt-0.5 text-[11px] text-muted-foreground">
+                  <p className="mt-0.5 text-xs text-muted-foreground">
                     by {step.actor}
                   </p>
                 )}

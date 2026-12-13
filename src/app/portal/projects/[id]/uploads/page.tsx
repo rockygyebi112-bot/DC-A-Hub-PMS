@@ -22,7 +22,7 @@ export default async function PortalProjectUploadsPage({
     <div className="space-y-6">
       <PageHeader
         backFallbackHref={`/portal/projects/${project.id}`}
-        title={`${project.name} · Uploads`}
+        title={`Uploads for ${project.name}`}
         subtitle="Confidential documents shared with you on this project."
       />
       <PortalProjectTabs projectId={project.id} hasDashboards={isUnescoProject(project.id)} />

@@ -70,10 +70,10 @@ export function ErrorFallback({
             <p className="mt-1 text-sm text-muted-foreground">{description}</p>
             {error?.digest ? (
               <div className="mt-3 flex items-center gap-2 rounded-lg border bg-muted/40 px-3 py-2">
-                <span className="text-[11px] font-medium text-muted-foreground">
+                <span className="text-xs font-medium text-muted-foreground">
                   Reference
                 </span>
-                <code className="flex-1 truncate font-mono text-[11px] text-foreground/80">
+                <code className="flex-1 truncate font-mono text-xs text-foreground/80">
                   {error.digest}
                 </code>
                 <Button

@@ -11,12 +11,12 @@ export function RecentUpdatesCard({
   viewAllHref: string;
 }) {
   return (
-    <section className="rounded-[16px] border border-border bg-card shadow-card">
+    <section className="rounded-xl border border-border bg-card shadow-card">
       <header className="flex items-center justify-between border-b border-border px-5 py-3.5">
         <h3 className="text-sm font-semibold">Recent updates</h3>
         <Link
           href={viewAllHref}
-          className="text-[11.5px] font-medium text-[var(--color-dca-blue-600)] hover:underline"
+          className="text-xs font-medium text-[var(--color-dca-blue-600)] hover:underline"
         >
           View all
         </Link>
@@ -44,11 +44,11 @@ export function RecentUpdatesCard({
                 <p className="line-clamp-2 text-xs font-medium leading-snug">
                   {u.text}
                 </p>
-                <p className="mt-1 text-[11px] text-muted-foreground">
+                <p className="mt-1 text-xs text-muted-foreground">
                   by {u.actor}
                 </p>
               </div>
-              <span className="shrink-0 text-[10.5px] text-muted-foreground">
+              <span className="shrink-0 text-xs text-muted-foreground">
                 {u.when}
               </span>
             </li>

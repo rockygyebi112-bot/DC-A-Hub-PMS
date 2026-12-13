@@ -50,13 +50,13 @@ export function ProjectHealthCard({
   const Icon = tone.icon;
   const milestonesOk = health === "on-track" || health === "not-started";
   return (
-    <section className="rounded-[16px] border border-border bg-card shadow-card">
+    <section className="rounded-xl border border-border bg-card shadow-card">
       <header className="flex items-center gap-2 border-b border-border px-5 py-3.5">
         <Icon className={cn("size-4", tone.headerColor)} />
         <h3 className="text-sm font-semibold">Project health</h3>
       </header>
       <div className="space-y-3 px-5 py-4">
-        <div className="flex items-start gap-3 rounded-[12px] border border-border bg-background p-3">
+        <div className="flex items-start gap-3 rounded-lg border border-border bg-background p-3">
           <span
             className={cn(
               "inline-flex size-9 shrink-0 items-center justify-center rounded-full ring-4",
@@ -67,7 +67,7 @@ export function ProjectHealthCard({
           </span>
           <div className="min-w-0">
             <p className="text-sm font-semibold">{tone.headline}</p>
-            <p className="text-[11.5px] leading-snug text-muted-foreground">
+            <p className="text-xs leading-snug text-muted-foreground">
               {tone.message}
             </p>
           </div>

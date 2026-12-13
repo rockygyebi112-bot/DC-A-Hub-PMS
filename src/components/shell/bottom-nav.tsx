@@ -59,7 +59,7 @@ export function BottomNav({
                 prefetch
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex h-full min-h-11 flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium leading-none transition-colors-smooth focus-ring",
+                  "flex h-full min-h-11 flex-col items-center justify-center gap-1 px-1 text-xs font-medium leading-none transition-colors-smooth focus-ring",
                   active
                     ? "text-primary"
                     : "text-muted-foreground hover:text-foreground",

@@ -68,7 +68,7 @@ export function ExpenseTable({
           return (
             <li
               key={exp.id}
-              className="row-cv-card rounded-[12px] border bg-card p-3 text-sm"
+              className="row-cv-card rounded-lg border bg-card p-3 text-sm"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0 flex-1">
@@ -77,7 +77,7 @@ export function ExpenseTable({
                   </p>
                   <p className="mt-0.5 text-xs text-muted-foreground">
                     {formatDate(exp.expense_date)}
-                    {exp.category_name ? ` · ${exp.category_name}` : ""}
+                    {exp.category_name ? `, ${exp.category_name}` : ""}
                   </p>
                 </div>
                 <p className="shrink-0 whitespace-nowrap text-right font-semibold tabular-nums">
@@ -87,7 +87,7 @@ export function ExpenseTable({
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                 <span
                   className={cn(
-                    "inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium",
+                    "inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium",
                     STATUS_STYLE[exp.status],
                   )}
                 >
@@ -98,7 +98,7 @@ export function ExpenseTable({
                     href={exp.receipt_signed_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
                   >
                     <ExternalLink className="size-3" />
                     {exp.receipt_name ?? "Receipt"}
@@ -140,9 +140,9 @@ export function ExpenseTable({
       </ul>
 
       {/* Desktop: the original wide table. */}
-      <div className="hidden overflow-x-auto rounded-[12px] border md:block">
+      <div className="hidden overflow-x-auto rounded-lg border md:block">
       <table className="w-full text-sm">
-        <thead className="border-b bg-muted/40 text-[11px] uppercase tracking-wide text-muted-foreground">
+        <thead className="border-b bg-muted/40 text-xs text-muted-foreground">
           <tr>
             <th className="px-4 py-2.5 text-left font-semibold">Date</th>
             <th className="px-4 py-2.5 text-left font-semibold">Description</th>
@@ -169,7 +169,7 @@ export function ExpenseTable({
                     {exp.vendor || exp.description || "Expense"}
                   </div>
                   {exp.vendor && exp.description && (
-                    <div className="line-clamp-1 text-[11px] text-muted-foreground">
+                    <div className="line-clamp-1 text-xs text-muted-foreground">
                       {exp.description}
                     </div>
                   )}
@@ -180,7 +180,7 @@ export function ExpenseTable({
                 <td className="px-4 py-3">
                   <span
                     className={cn(
-                      "inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium",
+                      "inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium",
                       STATUS_STYLE[exp.status],
                     )}
                   >
@@ -196,7 +196,7 @@ export function ExpenseTable({
                       href={exp.receipt_signed_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
                     >
                       <ExternalLink className="size-3" />
                       {exp.receipt_name ?? "Receipt"}

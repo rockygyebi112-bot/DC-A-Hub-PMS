@@ -151,7 +151,7 @@ export function ActivityDetailView({
       </div>
 
       {/* STATUS STRIP ------------------------------------------------ */}
-      <section className="mb-6 grid grid-cols-1 divide-y divide-border rounded-2xl border bg-card shadow-sm sm:grid-cols-3 sm:divide-y-0 sm:[&>*:not(:first-child)]:border-l">
+      <section className="mb-6 grid grid-cols-1 divide-y divide-border rounded-xl border bg-card shadow-sm sm:grid-cols-3 sm:divide-y-0 sm:[&>*:not(:first-child)]:border-l">
         <StripCell label="Status">
           <ActivityStatus status={activity.status} />
         </StripCell>

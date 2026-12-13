@@ -144,7 +144,7 @@ export function ClientForm({ mode, initial }: Props) {
                             className="h-full w-full object-contain"
                           />
                         ) : (
-                          <span className="text-[10px] text-muted-foreground">No logo</span>
+                          <span className="text-xs text-muted-foreground">No logo</span>
                         )}
                       </div>
                       <div className="flex flex-wrap gap-2">

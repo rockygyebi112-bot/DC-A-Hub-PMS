@@ -39,7 +39,7 @@ export function AreasTable({ areas }: { areas: Area[] }) {
       </form>
 
       <table className="w-full text-sm">
-        <thead className="text-left text-xs uppercase text-gray-500">
+        <thead className="text-left text-xs text-gray-500">
           <tr><th>Name</th><th>Color</th><th>Status</th><th /></tr>
         </thead>
         <tbody>

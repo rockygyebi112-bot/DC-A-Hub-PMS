@@ -2,8 +2,7 @@ import Image from "next/image";
 
 /**
  * Full-bleed background for the auth pages: a field photograph, desaturated
- * and tinted toward the brand navy, behind a diagonal veil that keeps the
- * form card legible wherever it lands.
+ * and tinted toward the brand navy, under a flat navy scrim.
  *
  * The duotone is CSS rather than a baked asset so the tint follows
  * `--secondary` if the brand shifts. `isolation: isolate` on the wrapper is
@@ -37,15 +36,10 @@ export function AuthStage() {
           keeping its luminance, which is what separates a tint from a wash. */}
       <div className="absolute inset-0 bg-secondary mix-blend-color" />
 
-      {/* Veil. Lightest over the subjects on the left, heaviest on the right
-          where the card sits — the glass card is translucent, so the backdrop
-          it samples has to be dark and predictable or its text loses contrast.
-          (This gradient previously ran the other way, burying the subjects
-          under 90% navy and leaving the card on the lightest part.) */}
-      <div className="absolute inset-0 bg-linear-105 from-secondary/55 from-15% to-secondary/94" />
-
-      {/* Lifts the very bottom so the footer line keeps its contrast. */}
-      <div className="absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-secondary/70 to-transparent" />
+      {/* Flat scrim. The form sits on its own solid panel, so the scrim only
+          has to hold the logo and the footer line: at 72% navy, the footer's
+          white/85 text clears 5:1 even over the brightest patch of the photo. */}
+      <div className="absolute inset-0 bg-secondary/72" />
     </div>
   );
 }

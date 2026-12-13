@@ -8,11 +8,9 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
-  --font-mono: var(--font-dm-mono);
-  /* Headings share the same sans instance as body so the UI reads as one
-     consistent typeface (the enterprise-SaaS norm — Linear, Stripe, Notion).
-     The Syne display face (`--font-display`) is reserved for explicit
-     marketing/brand contexts via `.font-display`, never general headings. */
+  --font-mono: var(--font-mono-face);
+  /* Headings share the body face. Hierarchy comes from size and weight, so a
+     page never mixes more than the sans and its mono sibling. */
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -134,7 +132,7 @@
 
   /* admin density */
   --admin-row-h: 46px;
-  --admin-card-radius: var(--radius-lg);
+  --admin-card-radius: var(--radius-xl);
   --sidebar-width: 240px;
   --topbar-height: 58px;
 
@@ -147,7 +145,6 @@
   --card-shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.06);
   --card-shadow-hover: 0 2px 4px rgb(16 24 40 / 0.05), 0 4px 8px rgb(16 24 40 / 0.07);
   --card-shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.10), 0 4px 8px rgba(0, 0, 0, 0.06);
-  --topbar-blur: saturate(180%) blur(16px);
 
   /* legacy status tokens (kept for back-compat) */
   --status-planning: hsl(220 13% 70%);
@@ -375,24 +372,45 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background: hsl(260 10% 70%);
+    background: hsl(220 12% 72%);
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(260 10% 60%);
+    background: hsl(220 12% 60%);
   }
   .dark ::-webkit-scrollbar-thumb {
-    background: hsl(260 10% 30%);
+    background: hsl(220 10% 30%);
   }
   .dark ::-webkit-scrollbar-thumb:hover {
-    background: hsl(260 10% 40%);
+    background: hsl(220 10% 40%);
+  }
+
+  /* Selected text takes the pale brand tint rather than the OS default. */
+  ::selection {
+    background: var(--color-dca-blue-200);
+    color: hsl(222 65% 12%);
+  }
+  .dark ::selection {
+    background: hsl(221 60% 32%);
+    color: hsl(0 0% 100%);
+  }
+
+  /* Wrap long headings into even lines; stop paragraphs ending on one word. */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
 }
 
 @layer utilities {
-  /* Smooth transitions for interactive elements */
+  /* Smooth transitions for interactive elements. Named properties, not
+     `all`, so layout changes never animate by accident. */
   .transition-smooth {
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: 0.2s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   }
   .transition-colors-smooth {
     transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1),
@@ -426,16 +444,10 @@
     animation: pageEnter 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
   }
 
-  /* Frosted-glass topbar */
+  /* Topbar: a solid surface. Frosted glass read as decoration and let
+     scrolled content smear through behind the page title. */
   .topbar-glass {
-    background: hsl(0 0% 100% / 0.88);
-    /* Authoring the -webkit- pair by hand made Lightning CSS emit only the
-       prefixed form, which current Chromium rejects — this blur had been
-       silently doing nothing. Let the toolchain add prefixes. */
-    backdrop-filter: var(--topbar-blur);
-  }
-  .dark .topbar-glass {
-    background: hsl(224 14% 10% / 0.78);
+    background: var(--card);
   }
 
   /* Sidebar active indicator (3px left bar) */
@@ -453,14 +465,12 @@
     border-radius: 0 2px 2px 0;
   }
 
-  /* Nav group label */
+  /* Nav group label. Sentence case at a readable size: the old 10px
+     tracked capitals at 70% opacity fell under 4.5:1 and read as an eyebrow. */
   .nav-group-label {
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 600;
     color: var(--muted-foreground);
-    opacity: 0.7;
   }
 
   /* Stat number typography */
@@ -494,40 +504,19 @@
   }
   .progress-bar-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--primary) 0%, var(--color-dca-cyan-400) 100%);
+    background: var(--primary);
     border-radius: 9999px;
     transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
-  /* Mobile bottom nav (glassmorphism) */
+  /* Mobile bottom nav: solid, like the topbar. */
   .mobile-nav {
-    background: hsl(0 0% 100% / 0.85);
-    /* Same silently-dead blur as .topbar-glass — see the note there. */
-    backdrop-filter: blur(16px) saturate(180%);
-  }
-  .dark .mobile-nav {
-    background: hsl(224 14% 10% / 0.80);
+    background: var(--card);
   }
 
-  /* Shimmer skeleton */
-  @keyframes shimmer {
-    0%   { background-position: -200% 0; }
-    100% { background-position: 200% 0; }
-  }
+  /* Skeleton placeholder: a flat block, no sweeping highlight. */
   .shimmer {
-    background: linear-gradient(90deg,
-      hsl(220 13% 92%) 0%,
-      hsl(220 13% 96%) 50%,
-      hsl(220 13% 92%) 100%);
-    background-size: 200% 100%;
-    animation: shimmer 1.6s ease-in-out infinite;
-  }
-  .dark .shimmer {
-    background: linear-gradient(90deg,
-      hsl(224 11% 18%) 0%,
-      hsl(224 11% 24%) 50%,
-      hsl(224 11% 18%) 100%);
-    background-size: 200% 100%;
+    background: var(--muted);
   }
 
   /* Avatar initials */
@@ -736,39 +725,22 @@
 }
 
 /* ----------------------------------------------------------------
-   Auth glass surface
+   Auth panel
    ----------------------------------------------------------------
-   Translucent card for the auth pages, sampling the photographic stage
-   behind it. Two things make this readable rather than merely pretty:
+   A solid deep-navy panel set on the photographic stage. It used to be
+   frosted glass with a sheen gradient; a solid panel reads as the brand's
+   own navy, keeps every contrast ratio fixed whatever the photo does, and
+   needs no reduced-transparency fallback.
 
-   1. The stage's veil is ~94% navy where this card sits, so the blurred
-      backdrop is dark and predictable no matter what the photo is doing.
-   2. The scope remaps the theme tokens to a light-on-dark set, the same
-      technique `.sidebar-navy` uses. Without this the card would inherit
-      `--foreground` (near-black in light mode) and put dark text on a
-      dark blur.
-
-   Because the backdrop is always the dark stage, this surface deliberately
-   looks identical in light and dark mode — it is its own scope, not a
-   theme variant. */
+   The scope remaps the theme tokens to a light-on-dark set, the same
+   technique `.sidebar-navy` uses. Without this the panel would inherit
+   `--foreground` (near-black in light mode) and put dark text on navy.
+   It looks identical in light and dark mode: its own scope, not a theme
+   variant. (The utility keeps its old name so callers need not change.) */
 @utility auth-glass {
-  /* Sheen first, so the light appears to catch the top-left edge, then a
-     soft body gradient. Kept in `background` rather than a ::before so
-     there is no stacking-order fight with the card's own content. */
-  background:
-    radial-gradient(110% 65% at 10% -12%, hsl(0 0% 100% / 0.10), transparent 58%),
-    linear-gradient(160deg, hsl(0 0% 100% / 0.09), hsl(0 0% 100% / 0.04) 50%, hsl(0 0% 100% / 0.07));
-  /* No manual -webkit- pair here: Lightning CSS adds prefixes from the
-     project's browser targets, and authoring both made it emit ONLY the
-     prefixed form — which current Chromium no longer accepts, so the blur
-     silently did nothing. */
-  backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid hsl(0 0% 100% / 0.16);
-  box-shadow:
-    inset 0 1px 0 0 hsl(0 0% 100% / 0.22),   /* lit top lip */
-    inset 0 -1px 0 0 hsl(222 60% 4% / 0.18), /* shaded bottom lip */
-    0 24px 60px -12px hsl(222 60% 4% / 0.55),
-    0 2px 8px -2px hsl(222 60% 4% / 0.35);
+  background: hsl(224 58% 10%);
+  border: 1px solid hsl(0 0% 100% / 0.14);
+  box-shadow: 0 12px 32px -12px hsl(222 60% 4% / 0.6);
 
   color: hsl(0 0% 100%);
   --foreground: hsl(0 0% 100%);
@@ -797,11 +769,7 @@
      to the app's `*` outline-color rule regardless of specificity. */
   --ring: hsl(0 0% 100%);
 
-  /* Users who ask for less transparency, or more contrast, get a solid
-     surface. The glass is decoration; legibility is not negotiable. */
-  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-    background: hsl(224 58% 10%);
-    backdrop-filter: none;
-    border-color: hsl(0 0% 100% / 0.28);
+  @media (prefers-contrast: more) {
+    border-color: hsl(0 0% 100% / 0.4);
   }
 }

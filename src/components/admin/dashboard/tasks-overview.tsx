@@ -109,7 +109,7 @@ export function TasksOverview({
         {viewAllHref && (
           <Link
             href={viewAllHref}
-            className="text-xs font-medium text-primary hover:underline"
+            className="text-xs font-medium text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground"
           >
             View all tasks
           </Link>
@@ -165,7 +165,7 @@ export function TasksOverview({
                 <span>{pill.label}</span>
                 <span
                   className={cn(
-                    "rounded-full px-1.5 py-0.5 text-[10px] font-mono tabular-nums",
+                    "rounded-full px-1.5 py-0.5 text-xs font-mono tabular-nums",
                     active ? "bg-white/20 text-white" : "bg-muted text-muted-foreground",
                   )}
                 >
@@ -227,7 +227,7 @@ export function TasksOverview({
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-1 text-right">
                     <span
-                      className="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground"
                       aria-label={priority.label}
                       title={priority.label}
                     >
@@ -243,7 +243,7 @@ export function TasksOverview({
                     {due && (
                       <span
                         className={cn(
-                          "text-[11px] whitespace-nowrap",
+                          "text-xs whitespace-nowrap",
                           task.isOverdue
                             ? "font-medium text-[hsl(0_78%_42%)]"
                             : "text-muted-foreground",

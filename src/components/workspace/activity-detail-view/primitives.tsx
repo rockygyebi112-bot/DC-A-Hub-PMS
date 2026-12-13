@@ -15,7 +15,7 @@ export function StripCell({
 }) {
   return (
     <div className="min-w-0 space-y-1.5 p-4">
-      <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+      <p className="text-xs font-semibold text-muted-foreground">
         {label}
       </p>
       <div className="min-w-0">{children}</div>
@@ -37,7 +37,7 @@ export function Card({
   bodyClassName?: string;
 }) {
   return (
-    <section className="rounded-2xl border bg-card shadow-sm">
+    <section className="rounded-xl border bg-card shadow-sm">
       <header className="flex items-center justify-between gap-3 border-b border-border/60 px-5 py-3">
         <div className="flex items-center gap-2 min-w-0">
           {icon && <span className="text-muted-foreground">{icon}</span>}
@@ -61,7 +61,7 @@ export function Field({
 }) {
   return (
     <div className="px-5 py-4">
-      <dt className="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+      <dt className="text-xs font-semibold text-muted-foreground">
         {label}
       </dt>
       <dd className="mt-1.5 text-sm text-foreground">{children}</dd>

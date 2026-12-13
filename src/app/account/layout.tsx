@@ -24,7 +24,7 @@ export default async function AccountLayout({
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="sticky top-0 z-20 flex h-[60px] items-center justify-between border-b bg-background/80 px-4 backdrop-blur md:px-6">
+      <header className="sticky top-0 z-20 flex h-[60px] items-center justify-between border-b bg-background px-4 md:px-6">
         <Button variant="ghost" size="sm" render={<Link href={home} />}>
           <ArrowLeft className="mr-2 size-4" />
           Back

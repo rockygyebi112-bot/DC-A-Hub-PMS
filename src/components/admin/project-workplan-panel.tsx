@@ -75,7 +75,7 @@ export function ProjectWorkplanPanel({ projectId, phases }: Props) {
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[340px_1fr]">
         <div className="space-y-4">
           <div className="rounded-lg border bg-background p-4">
-            <p className="mb-3 text-xs font-medium uppercase text-muted-foreground">
+            <p className="mb-3 text-xs font-medium text-muted-foreground">
               Client progress
             </p>
             <ProjectProgress done={doneCount} total={totalCount} />
@@ -122,7 +122,7 @@ export function ProjectWorkplanPanel({ projectId, phases }: Props) {
                   </p>
                 </div>
                 <div className="rounded-lg border bg-background p-4">
-                  <CheckCircle2 className="mb-2 size-4 text-primary" />
+                  <CheckCircle2 className="mb-2 size-4 text-muted-foreground" />
                   <p className="text-xs font-medium text-muted-foreground">Client portal</p>
                   <p className="mt-1 text-sm font-semibold">
                     {doneCount}/{totalCount} visible as complete

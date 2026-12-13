@@ -5,9 +5,9 @@ import type { PortalManager } from "@/lib/portal/queries";
 export function NeedHelpCard({ manager }: { manager: PortalManager | null }) {
   const href = manager ? `mailto:${manager.email}` : "mailto:support@dca-hub.com";
   return (
-    <section className="rounded-[14px] border bg-card p-5 shadow-card">
+    <section className="rounded-xl border bg-card p-5 shadow-card">
       <div className="flex items-start gap-4">
-        <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+        <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
           <HeadphonesIcon className="size-5" />
         </div>
         <div className="min-w-0 flex-1 space-y-2">

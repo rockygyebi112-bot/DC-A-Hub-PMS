@@ -35,24 +35,24 @@ export function SnapshotStrip(props: WorkspaceViewProps) {
     : 0;
 
   return (
-    <section className="rounded-[16px] border border-border bg-card shadow-card">
+    <section className="rounded-xl border border-border bg-card shadow-card">
       <div className="grid grid-cols-1 divide-y divide-border md:grid-cols-2 md:divide-y-0 lg:grid-cols-6 lg:divide-x">
         {/* 1. Progress ring */}
         <div className="flex items-center gap-3 px-5 py-4">
           <ProgressDonut percent={percent} size={68} stroke={7} health={props.health} />
           <div className="min-w-0 space-y-1">
-            <p className="text-[11px] leading-tight text-muted-foreground">
+            <p className="text-xs leading-tight text-muted-foreground">
               Client view: {props.clientDoneCount} / {props.clientTotalCount}
               <br />
               activities completed
             </p>
             {props.totalCount !== props.clientTotalCount && (
-              <p className="text-[11px] leading-tight text-amber-700 dark:text-amber-300">
+              <p className="text-xs leading-tight text-amber-700 dark:text-amber-300">
                 Overall (includes internal): {props.doneCount} / {props.totalCount}
               </p>
             )}
             {props.totalCount > 0 && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700">
                 <span className="size-1.5 rounded-full bg-emerald-500" />
                 {props.health === "on-track"
                   ? "On track"
@@ -68,7 +68,7 @@ export function SnapshotStrip(props: WorkspaceViewProps) {
 
         {/* 2. Timeline */}
         <div className="space-y-2 px-5 py-4">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
             <CalendarDays className="size-3.5" /> Timeline
           </div>
           <div className="space-y-1.5">
@@ -76,13 +76,13 @@ export function SnapshotStrip(props: WorkspaceViewProps) {
               <p className="text-sm font-semibold leading-tight">
                 {formatDate(props.startDate)}
               </p>
-              <p className="text-[10.5px] text-muted-foreground">Start date</p>
+              <p className="text-xs text-muted-foreground">Start date</p>
             </div>
             <div>
               <p className="text-sm font-semibold leading-tight">
                 {formatDate(props.endDate)}
               </p>
-              <p className="text-[10.5px] text-muted-foreground">End date</p>
+              <p className="text-xs text-muted-foreground">End date</p>
             </div>
             {props.remainingDays !== null && (
               <DaysBadge days={props.remainingDays} />
@@ -92,7 +92,7 @@ export function SnapshotStrip(props: WorkspaceViewProps) {
 
         {/* 3. Activity status */}
         <div className="space-y-2 px-5 py-4">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
             <ActivityIcon className="size-3.5" /> Activity status
           </div>
           {total === 0 ? (
@@ -120,7 +120,7 @@ export function SnapshotStrip(props: WorkspaceViewProps) {
                 },
               ].map((row) => (
                 <li key={row.label} className="space-y-0.5">
-                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                  <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="inline-flex items-center gap-1.5 text-foreground/80">
                       <span className={cn("size-1.5 rounded-full", row.dot)} />
                       {row.label}
@@ -143,13 +143,13 @@ export function SnapshotStrip(props: WorkspaceViewProps) {
 
         {/* 4. Team */}
         <div className="space-y-2 px-5 py-4">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
             <Users className="size-3.5" /> Team
           </div>
           <p className="font-heading text-2xl font-bold tracking-tight leading-none">
             {props.team.length}
           </p>
-          <p className="text-[10.5px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             Member{props.team.length === 1 ? "" : "s"}
           </p>
           {props.team.length > 0 && (
@@ -175,7 +175,7 @@ export function SnapshotStrip(props: WorkspaceViewProps) {
 
         {/* 5. Client */}
         <div className="space-y-2 px-5 py-4">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
             <Shield className="size-3.5" /> Client
           </div>
           <p className="line-clamp-3 text-sm font-semibold leading-snug">
@@ -184,7 +184,7 @@ export function SnapshotStrip(props: WorkspaceViewProps) {
           {props.clientId && (
             <Link
               href={`/admin/clients/${props.clientId}`}
-              className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-1 text-[11px] font-medium transition-colors hover:bg-muted"
+              className="inline-flex items-center gap-1 rounded-full border border-border bg-background px-2.5 py-1 text-xs font-medium transition-colors hover:bg-muted"
             >
               View client <ChevronRight className="size-3" />
             </Link>
@@ -193,7 +193,7 @@ export function SnapshotStrip(props: WorkspaceViewProps) {
 
         {/* 6. Budget */}
         <div className="space-y-2 px-5 py-4">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
             <TrendingUp className="size-3.5" /> Budget
           </div>
           {props.budget.hasBudget ? (
@@ -201,14 +201,14 @@ export function SnapshotStrip(props: WorkspaceViewProps) {
               <p className="font-heading text-base font-bold tracking-tight">
                 {formatCurrency(props.budget.total, props.budget.currency)}
               </p>
-              <p className="text-[10.5px] text-muted-foreground">Total budget</p>
+              <p className="text-xs text-muted-foreground">Total budget</p>
               <p className="pt-0.5 text-sm font-semibold">
                 {formatCurrency(props.budget.spent, props.budget.currency)}{" "}
                 <span className="font-normal text-muted-foreground">
                   ({budgetPercent}%)
                 </span>
               </p>
-              <p className="text-[10.5px] text-muted-foreground">Spent</p>
+              <p className="text-xs text-muted-foreground">Spent</p>
               <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-muted">
                 <div
                   className={cn(
@@ -228,7 +228,7 @@ export function SnapshotStrip(props: WorkspaceViewProps) {
               <p className="text-sm font-semibold text-muted-foreground">
                 Not set
               </p>
-              <p className="text-[10.5px] text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
                 No budget configured
               </p>
             </>
